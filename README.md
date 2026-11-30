@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/logo.svg" alt="Vincenzo Esposito" width="120">
+<img src="docs/assets/img/logo.svg" alt="Vincenzo Esposito" width="120">
 
 # Vincenzo Esposito
 
@@ -39,7 +39,7 @@ Una sola pagina, organizzata in sezioni:
 ## Caratteristiche
 
 - **Nessuna build**: HTML, CSS e JavaScript statici, pubblicati così come sono.
-- **Bilingue IT/EN**: il testo italiano è nell'HTML, quello inglese in un dizionario in `script.js`. La lingua si sceglie con il selettore o con `?lang=en`, e la scelta viene ricordata.
+- **Bilingue IT/EN**: il testo italiano è nell'HTML, quello inglese in un dizionario in `docs/assets/js/script.js`. La lingua si sceglie con il selettore o con `?lang=en`, e la scelta viene ricordata.
 - **Tema chiaro e scuro**: segue le impostazioni del sistema e si può cambiare con un pulsante. Il tema viene applicato prima del primo disegno della pagina, quindi non si vede nessun lampo bianco.
 - **Design "liquid glass"**: card in vetro smerigliato con un riflesso che segue il puntatore.
 - **Animazioni con GSAP**: intro della home, titoli che compaiono lettera per lettera, comparse a cascata e testo "fantasma" in parallasse. Le comparse partono subito anche quando il browser ripristina la posizione di scroll.
@@ -62,7 +62,7 @@ Non serve installare nulla: basta un qualsiasi server statico.
 ```bash
 git clone https://github.com/vincenzo-esposit0/vincenzo-esposit0.github.io.git
 cd vincenzo-esposit0.github.io
-python3 -m http.server 8123
+python3 -m http.server 8123 --directory docs
 ```
 
 Il sito è disponibile su **http://localhost:8123/**.
@@ -71,37 +71,39 @@ Il sito è disponibile su **http://localhost:8123/**.
 
 ```
 vincenzo-esposit0.github.io/
-├── assets/
-│   ├── certificates/       # Certificati (PDF e immagini) collegati dal sito
-│   ├── logos/              # Loghi di aziende, università e progetti
-│   ├── vendor/             # GSAP e Lenis, serviti in locale
-│   ├── favicon.svg
-│   ├── flipper.webp        # Flipper Zero in pixel art
-│   └── vincenzo-pixel.jpg  # Ritratto in pixel art della sezione Contatti
+├── docs/                       # Il sito pubblicato: GitHub Pages serve solo questa cartella
+│   ├── index.html              # Contenuti della pagina (testi in italiano)
+│   ├── 404.html                # Pagina "non trovata" e rinvio dei vecchi indirizzi
+│   ├── amalfi-off-season/      # Rinvio dal vecchio indirizzo di Amalfi Off Season
+│   ├── assets/
+│   │   ├── css/styles.css      # Stili, temi e layout responsive
+│   │   ├── js/script.js        # Navigazione, traduzioni EN, tema, scene allo scroll
+│   │   ├── js/motion.js        # Animazioni GSAP e scroll fluido Lenis
+│   │   ├── img/                # Logo del sito, Flipper e ritratto in pixel art
+│   │   ├── logos/              # Loghi di aziende, università e progetti
+│   │   ├── certificates/       # Certificati (PDF e immagini) collegati dal sito
+│   │   └── vendor/             # GSAP e Lenis, serviti in locale
+│   ├── CNAME                   # Dominio personalizzato per GitHub Pages
+│   └── .nojekyll               # Disattiva Jekyll: i file sono serviti così come sono
+├── data/                       # Unica fonte per le card (non pubblicata)
+│   ├── progetti.json
+│   └── lavori.json
+├── scripts/                    # Strumenti da lanciare prima di pubblicare (non pubblicati)
+│   ├── genera-schede.py        # Scrive in docs/index.html le card di Progetti e Lavori
+│   └── aggiorna-versioni.py    # Aggiorna le versioni ?v= di CSS, JS e immagini
+├── originali/                  # Immagini sorgente ad alta risoluzione (non pubblicate)
 ├── .github/workflows/
-│   └── schede.yml          # A ogni push rigenera le card e le versioni, se serve
-├── amalfi-off-season/      # Rinvio dal vecchio indirizzo di Amalfi Off Season
-├── data/
-│   ├── progetti.json       # Progetti: unica fonte per le card e per l'elenco completo
-│   └── lavori.json         # Lavori per clienti e collaborazioni
-├── scripts/
-│   ├── genera-schede.py    # Scrive in index.html le card di Progetti e Lavori dai file in data/
-│   └── aggiorna-versioni.py  # Aggiorna le versioni ?v= di CSS, JS e immagini
-├── 404.html                # Pagina "non trovata" e rinvio dei vecchi indirizzi
-├── index.html              # Contenuti della pagina (testi in italiano)
-├── styles.css              # Stili, temi e layout responsive
-├── script.js               # Navigazione, traduzioni EN, tema, scene allo scroll
-├── motion.js               # Animazioni GSAP e scroll fluido Lenis
-├── CNAME                   # Dominio personalizzato per GitHub Pages
+│   └── schede.yml              # A ogni push rigenera le card e le versioni, se serve
+├── README.md
 └── LICENSE
 ```
 
 ## Personalizzazione
 
 ### Testi e traduzioni
-I testi italiani si modificano direttamente in `index.html`. Ogni elemento traducibile ha un attributo `data-i18n` con una chiave, e la versione inglese della stessa chiave si trova nell'oggetto `en` all'inizio di [`script.js`](script.js). Per aggiungere un testo tradotto:
+I testi italiani si modificano direttamente in `docs/index.html`. Ogni elemento traducibile ha un attributo `data-i18n` con una chiave, e la versione inglese della stessa chiave si trova nell'oggetto `en` all'inizio di [`script.js`](docs/assets/js/script.js). Per aggiungere un testo tradotto:
 
-1. aggiungi in `index.html` l'elemento con `data-i18n="nuova.chiave"` e il testo italiano;
+1. aggiungi in `docs/index.html` l'elemento con `data-i18n="nuova.chiave"` e il testo italiano;
 2. aggiungi in `script.js` la riga `'nuova.chiave': 'English text',`.
 
 Se la chiave inglese manca, viene mostrato il testo italiano. Le card di Progetti e Lavori fanno eccezione: il testo inglese è nella card stessa, nell'attributo `data-en`, e arriva dai file in `data/` (vedi sotto).
@@ -113,24 +115,24 @@ Le card di "Altri progetti" e della sezione Lavori non si scrivono a mano: ogni 
 python3 scripts/genera-schede.py
 ```
 
-le scrive in `index.html` tra i commenti `<!-- schede:progetti inizio -->` / `<!-- schede:progetti fine -->` (e gli equivalenti per i lavori). Il sito resta HTML statico: le card sono visibili anche ai motori di ricerca, nelle anteprime dei link e senza JavaScript.
+le scrive in `docs/index.html` tra i commenti `<!-- schede:progetti inizio -->` / `<!-- schede:progetti fine -->` (e gli equivalenti per i lavori). Il sito resta HTML statico: le card sono visibili anche ai motori di ricerca, nelle anteprime dei link e senza JavaScript.
 
 - **Aggiungere o modificare un progetto**: modificare il file dati, poi lanciare lo script e `scripts/aggiorna-versioni.py`. L'ordine delle voci nel file è l'ordine delle card.
-- **Progetti in evidenza** (`"posizione": "evidenza"`, oggi dryflash e Flipper Zero Firmware Hub): hanno una scena fatta su misura in `index.html`, che lo script non riscrive. Lo script controlla però che i loro link e la descrizione italiana coincidano con il file dati, e lo segnala se non è così.
-- **Campi**: `pulsante` è `repo`, `sito` o `documento`; `etichetta.en` si può omettere se è uguale all'italiano; `logo.sfondo` è la classe CSS del riquadro (`media-…` in `styles.css`) e `logo.margine` aggiunge spazio intorno al logo. Per i lavori, `colori` sono i due toni del pannello e `logo.stile` può essere `pieno` o `zoom`. `stato` non compare sul sito: serve come promemoria.
-- **Controllo**: `python3 scripts/genera-schede.py --check` non modifica nulla ed esce con un errore se `index.html` non corrisponde ai file dati.
+- **Progetti in evidenza** (`"posizione": "evidenza"`, oggi dryflash e Flipper Zero Firmware Hub): hanno una scena fatta su misura in `docs/index.html`, che lo script non riscrive. Lo script controlla però che i loro link e la descrizione italiana coincidano con il file dati, e lo segnala se non è così.
+- **Campi**: `pulsante` è `repo`, `sito` o `documento`; `etichetta.en` si può omettere se è uguale all'italiano; `logo.sfondo` è la classe CSS del riquadro (`media-…` in `docs/assets/css/styles.css`) e `logo.margine` aggiunge spazio intorno al logo. Per i lavori, `colori` sono i due toni del pannello e `logo.stile` può essere `pieno` o `zoom`. `stato` non compare sul sito: serve come promemoria.
+- **Controllo**: `python3 scripts/genera-schede.py --check` non modifica nulla ed esce con un errore se `docs/index.html` non corrisponde ai file dati.
 
 ### Aggiornamento automatico
 L'azione [`.github/workflows/schede.yml`](.github/workflows/schede.yml) parte a ogni push su `main`: lancia i due script e, se qualcosa cambia, salva il risultato con un commit di `github-actions[bot]` e chiede a GitHub Pages di ripubblicare il sito. Così il sito resta allineato ai file dati anche quando vengono modificati direttamente su GitHub. Dopo un push conviene fare `git pull` prima di lavorare in locale, perché l'azione può aver aggiunto un commit.
 
 ### Animazioni
-Tutte le animazioni GSAP e lo scroll fluido sono in [`motion.js`](motion.js). Se GSAP non si carica, `script.js` usa un sistema di comparse più semplice, quindi il sito resta comunque utilizzabile. Le scene allo scroll del Flipper e dei Contatti sono in `script.js` e non dipendono da GSAP.
+Tutte le animazioni GSAP e lo scroll fluido sono in [`motion.js`](docs/assets/js/motion.js). Se GSAP non si carica, `script.js` usa un sistema di comparse più semplice, quindi il sito resta comunque utilizzabile. Le scene allo scroll del Flipper e dei Contatti sono in `script.js` e non dipendono da GSAP.
 
 ### Colori
-I colori dei due temi sono variabili CSS definite in cima a [`styles.css`](styles.css) (`--accent`, `--grad`, `--glass-bg`, …). I colori dei pannelli della sezione Lavori sono nel campo `colori` di ogni voce di `data/lavori.json`.
+I colori dei due temi sono variabili CSS definite in cima a [`styles.css`](docs/assets/css/styles.css) (`--accent`, `--grad`, `--glass-bg`, …). I colori dei pannelli della sezione Lavori sono nel campo `colori` di ogni voce di `data/lavori.json`.
 
 ### Cache del browser
-CSS, JavaScript e alcune immagini sono collegati con un parametro di versione, ad esempio `styles.css?v=643aff98`. Il valore è un'impronta del contenuto del file: cambia solo quando il file cambia, così i visitatori ricevono subito la nuova versione e tengono in cache quella vecchia quando non serve scaricarla di nuovo.
+CSS, JavaScript e alcune immagini sono collegati con un parametro di versione, ad esempio `assets/css/styles.css?v=59983353`. Il valore è un'impronta del contenuto del file: cambia solo quando il file cambia, così i visitatori ricevono subito la nuova versione e tengono in cache quella vecchia quando non serve scaricarla di nuovo.
 
 Non va scritto a mano: prima di pubblicare basta lanciare
 
@@ -148,12 +150,12 @@ Il sito è pubblicato con **GitHub Pages** dal branch `main`, senza passaggi di 
 
 | Impostazione | Valore |
 |---|---|
-| Sorgente | Branch `main`, cartella `/` (root) |
-| Dominio | `esposito-vincenzo.it` (file `CNAME`) |
+| Sorgente | Branch `main`, cartella `/docs` |
+| Dominio | `esposito-vincenzo.it` (file `docs/CNAME`) |
 | HTTPS | Forzato, con certificato Let's Encrypt gestito da GitHub |
 | DNS | Record A e AAAA verso GitHub Pages, `www` in CNAME verso `vincenzo-esposit0.github.io` |
 
-Il file `.nojekyll` disattiva l'elaborazione Jekyll, quindi i file vengono serviti così come sono.
+Viene pubblicata solo la cartella `docs/`: file dati, script, immagini originali e README restano nel repository ma non finiscono sul sito. Il file `docs/.nojekyll` disattiva l'elaborazione Jekyll, quindi i file vengono serviti così come sono.
 
 ### Progetti sotto lo stesso dominio
 I siti GitHub Pages degli altri repository ereditano il dominio di questo sito e sono raggiungibili come sottocartelle:
@@ -180,13 +182,13 @@ Restano sugli indirizzi di Cloudflare i progetti che non sono pubblicati con Git
 ### Regole per i nuovi progetti
 - **Dove**: i progetti personali pubblicati con GitHub Pages stanno sotto `esposito-vincenzo.it`. I siti di clienti e i prodotti con un marchio proprio non vanno sotto il dominio personale: restano su `pages.dev` finché non hanno un dominio loro.
 - **Nomi**: il nome del repository diventa il nome della sottocartella. Per i nuovi progetti si usa il minuscolo con i trattini (`nome-progetto`). I repository esistenti non vengono rinominati, perché ogni cambio rompe i link già in giro.
-- **Rinomina**: se un repository viene rinominato, aggiungere il vecchio percorso in `404.html` (elenco `moved`) e creare una pagina di rinvio nella cartella con il vecchio nome, come `amalfi-off-season/`.
+- **Rinomina**: se un repository viene rinominato, aggiungere il vecchio percorso in `docs/404.html` (elenco `moved`) e creare una pagina di rinvio nella cartella con il vecchio nome, come `amalfi-off-season/`.
 
 ### Pagina 404 e vecchi indirizzi
 GitHub Pages non permette redirect 301, quindi i vecchi indirizzi sono gestiti così:
 
-- `amalfi-off-season/index.html` rimanda subito a `/AmalfiOffSeason.it/`, il nome del repository dal 14 novembre 2026. Il rinvio è immediato e la pagina indica a Google l'indirizzo giusto.
-- `404.html` porta i link più profondi del vecchio percorso (`/amalfi-off-season/…`) alla pagina corrispondente e corregge le sottocartelle scritte con maiuscole diverse (per esempio `/unisa-spinoffs/`). Per tutti gli altri indirizzi mostra una pagina "non trovata" nello stile del sito, in italiano o in inglese.
+- `docs/amalfi-off-season/index.html` rimanda subito a `/AmalfiOffSeason.it/`, il nome del repository dal 14 novembre 2026. Il rinvio è immediato e la pagina indica a Google l'indirizzo giusto.
+- `docs/404.html` porta i link più profondi del vecchio percorso (`/amalfi-off-season/…`) alla pagina corrispondente e corregge le sottocartelle scritte con maiuscole diverse (per esempio `/unisa-spinoffs/`). Per tutti gli altri indirizzi mostra una pagina "non trovata" nello stile del sito, in italiano o in inglese.
 
 ## Licenza
 

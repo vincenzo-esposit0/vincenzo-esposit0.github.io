@@ -17,9 +17,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+SITE = ROOT / 'docs'          # cartella pubblicata da GitHub Pages
 # Pagine da controllare: tutti gli HTML del sito, esclusi i file di prova locali (che iniziano con "_")
-PAGES = [p for p in ROOT.rglob('*.html')
-         if not any(part.startswith(('_', '.')) for part in p.relative_to(ROOT).parts)
+PAGES = [p for p in SITE.rglob('*.html')
+         if not any(part.startswith(('_', '.')) for part in p.relative_to(SITE).parts)
          and 'vendor' not in p.parts]
 # href="file?v=..." o src="file?v=..." con un percorso locale (niente http:, //, data:)
 REF = re.compile(r'''(?P<attr>\b(?:href|src)=["'])(?P<path>(?![a-z]+:|//)[^"'?#]+)\?v=(?P<ver>[^"'#&]*)''', re.I)
@@ -37,7 +38,7 @@ def main() -> int:
 
         def bump(m: re.Match) -> str:
             rel = m.group('path')
-            target = (ROOT / rel.lstrip('/')) if rel.startswith('/') else (page.parent / rel)
+            target = (SITE / rel.lstrip('/')) if rel.startswith('/') else (page.parent / rel)
             if not target.is_file():
                 missing.append(f'{page.relative_to(ROOT)}: {rel}')
                 return m.group(0)

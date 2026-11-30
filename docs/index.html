@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vincenzo Esposito</title>
+  <meta name="description" content="Vincenzo Esposito — Software Engineer e Cybersecurity Specialist. Funzionario Tecnico all'Università degli Studi di Salerno.">
+  <meta name="theme-color" content="#fbfbfd" id="themeColor">
+  <meta property="og:title" content="Vincenzo Esposito">
+  <meta property="og:description" content="Software Engineer · Cybersecurity Specialist. The future is now.">
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/72707004?v=4">
+  <meta property="og:url" content="https://esposito-vincenzo.it/">
+  <link rel="canonical" href="https://esposito-vincenzo.it/">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="it" href="https://esposito-vincenzo.it/?lang=it">
+  <link rel="alternate" hreflang="en" href="https://esposito-vincenzo.it/?lang=en">
+  <link rel="stylesheet" href="assets/vendor/lenis/lenis.css">
+  <link rel="stylesheet" href="assets/css/styles.css?v=59983353">
+  <script>
+    // Tema: scelta salvata, altrimenti quello di sistema (prima del render per evitare flash)
+    (function () {
+      var t;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+      // Animazioni: scelta salvata dal pulsante nel footer, altrimenti l'impostazione di sistema
+      var m;
+      try { m = localStorage.getItem('motion'); } catch (e) {}
+      if (m === 'off' || (m !== 'on' && matchMedia('(prefers-reduced-motion: reduce)').matches)) document.documentElement.classList.add('no-motion');
+    })();
+  </script>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+  <!-- Badge certificazioni (riutilizzati in Chi sono e Competenze) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="badge-ring" viewBox="0 0 120 120">
+        <g fill="none" stroke-width="7" transform="rotate(-90 60 60)">
+          <circle cx="60" cy="60" r="54" stroke="#4285F4" stroke-dasharray="84.8 339.3"/>
+          <circle cx="60" cy="60" r="54" stroke="#EA4335" stroke-dasharray="84.8 339.3" stroke-dashoffset="-84.8"/>
+          <circle cx="60" cy="60" r="54" stroke="#FBBC05" stroke-dasharray="84.8 339.3" stroke-dashoffset="-169.6"/>
+          <circle cx="60" cy="60" r="54" stroke="#34A853" stroke-dasharray="84.8 339.3" stroke-dashoffset="-254.4"/>
+        </g>
+      </symbol>
+      <symbol id="badge-ai" viewBox="0 0 120 120">
+        <use href="#badge-ring"/>
+        <circle cx="60" cy="60" r="44" fill="#1a73e8"/>
+        <path fill="#fff" d="M58 32 C60 50 66 56 84 58 C66 60 60 66 58 84 C56 66 50 60 32 58 C50 56 56 50 58 32 Z"/>
+        <path fill="#fff" opacity=".85" d="M80 74 C81 80 83 82 89 83 C83 84 81 86 80 92 C79 86 77 84 71 83 C77 82 79 80 80 74 Z"/>
+      </symbol>
+      <symbol id="badge-cyber" viewBox="0 0 120 120">
+        <use href="#badge-ring"/>
+        <circle cx="60" cy="60" r="44" fill="#188038"/>
+        <path fill="#fff" d="M60 32 L82 41 V59 C82 73 73 83 60 89 C47 83 38 73 38 59 V41 Z"/>
+        <rect x="51" y="58" width="18" height="14" rx="2.5" fill="#188038"/>
+        <path d="M54.5 58 V53.5 a5.5 5.5 0 0 1 11 0 V58" fill="none" stroke="#188038" stroke-width="3.5"/>
+      </symbol>
+      <symbol id="badge-network" viewBox="0 0 120 120">
+        <use href="#badge-ring"/>
+        <circle cx="60" cy="60" r="44" fill="#c5221f"/>
+        <g stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M60 42 L40 76 M60 42 L80 76 M40 76 H80"/></g>
+        <g fill="#fff"><circle cx="60" cy="40" r="9"/><circle cx="39" cy="77" r="9"/><circle cx="81" cy="77" r="9"/></g>
+        <circle cx="60" cy="64" r="5" fill="#fff"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#top" class="nav-logo" aria-label="Home">
+        <svg viewBox="245 195 357 355" aria-hidden="true"><path class="v-gray" d="M255 205 L408 405 L500 225 Q510 205 532 205 L592 205 L425 540 L255 315 Z"/><path class="v-blue" d="M422 205 L358 332 L308 268 L330 225 Q340 205 362 205 Z"/></svg>
+      </a>
+      <nav class="nav-links" aria-label="Sezioni">
+        <a href="#about" data-i18n="nav.about">Chi sono</a>
+        <a href="#experience" data-i18n="nav.exp">Esperienza</a>
+        <a href="#projects" data-i18n="nav.projects">Progetti</a>
+        <a href="#work" data-i18n="nav.work">Lavori</a>
+        <a href="#skills" data-i18n="nav.skills">Competenze</a>
+        <a href="#contact" data-i18n="nav.contact">Contatti</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambia tema">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>
+        </button>
+        <div class="lang-switch" role="group" aria-label="Lingua / Language">
+          <button type="button" data-lang="it" aria-pressed="true">IT</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button class="nav-toggle" aria-label="Apri menu" aria-expanded="false" id="navToggle">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero">
+      <button class="brand" id="brand" type="button" aria-label="Logo Vincenzo Esposito">
+        <svg class="brand-mark" viewBox="245 195 357 355" aria-hidden="true">
+          <path class="v-gray" pathLength="1" d="M255 205 L408 405 L500 225 Q510 205 532 205 L592 205 L425 540 L255 315 Z"/>
+          <path class="v-blue" d="M422 205 L358 332 L308 268 L330 225 Q340 205 362 205 Z"/>
+        </svg>
+        <span class="brand-name" aria-hidden="true">VINCENZO ESPOSITO</span>
+      </button>
+      <h1 class="hero-title reveal">The future<br>is <span class="gradient-text">now.</span></h1>
+      <p class="hero-sub reveal" data-i18n="hero.sub">Software Engineer · Cybersecurity Specialist<br>Funzionario Tecnico, Università degli Studi di Salerno</p>
+      <div class="hero-cta reveal">
+        <a href="#projects" class="btn btn-primary" data-i18n="hero.cta">Scopri i progetti</a>
+        <a href="#contact" class="link-arrow" data-i18n="hero.contact">Contattami</a>
+      </div>
+      <div class="hero-portrait reveal">
+        <div class="portrait-tilt">
+          <img src="https://avatars.githubusercontent.com/u/72707004?v=4" alt="Vincenzo Esposito" width="460" height="460">
+          <span class="portrait-glare" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="sec-head sec-right">
+          <span class="sec-ghost" aria-hidden="true" data-i18n="nav.about">Chi sono</span>
+          <div class="sec-heading">
+            <p class="sec-eyebrow reveal" data-i18n="eb.about">La mia storia</p>
+            <h2 class="sec-title reveal" data-i18n="nav.about">Chi sono</h2>
+          </div>
+        </div>
+        <h3 class="sec-sub reveal" data-i18n="about.title">Software solido.<br>Sistemi sicuri.</h3>
+        <p class="lead reveal" data-i18n="about.lead">Ingegnere del software specializzato in cybersecurity, con esperienza nello sviluppo backend a microservizi e nel testing di sistemi distribuiti e blockchain. Oggi mi occupo di infrastrutture tecniche e formazione in cybersecurity all'Università degli Studi di Salerno.</p>
+
+        <div class="bento">
+          <article class="tile tile-role reveal">
+            <div class="tile-top"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3 12.5h18"/></svg></span><span class="tile-pill"><span class="dot" aria-hidden="true"></span><span data-i18n="about.since">Da settembre 2025</span></span></div>
+            <img class="tile-seal" src="assets/logos/unisa-seal.svg?v=e1811b68" alt="" aria-hidden="true" loading="lazy">
+            <div class="tile-body">
+              <p class="tile-kicker" data-i18n="about.today">Ruolo attuale</p>
+              <h3 data-i18n="about.role">Funzionario Tecnico</h3>
+              <p data-i18n="about.unisa">Università degli Studi di Salerno</p>
+            </div>
+          </article>
+          <article class="tile tile-edu reveal">
+            <div class="tile-top"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6.5 11v4.5c1.4 1.4 3.4 2 5.5 2s4.1-.6 5.5-2V11M21.5 9v5"/></svg></span></div>
+            <div class="tile-body">
+              <p class="tile-kicker" data-i18n="about.edu">Formazione</p>
+              <h3 class="big-number">2024</h3>
+              <p data-i18n="about.degree">Laurea Magistrale con lode in Software Engineering and IT Management.</p>
+            </div>
+          </article>
+          <article class="tile tile-focus reveal">
+            <div class="tile-top"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8 7.5 9.5 4.4-1.5 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span></div>
+            <div class="tile-body">
+              <p class="tile-kicker" data-i18n="about.focus">Specializzazione</p>
+              <h3>Cybersecurity</h3>
+              <p data-i18n="about.focusText">Penetration testing, ethical hacking e vulnerability assessment.<br>Docente in un'Academy universitaria di cybersecurity.</p>
+            </div>
+          </article>
+          <article class="tile tile-certs reveal">
+            <div class="tile-top"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="m8.5 13.5-1.5 7 5-2.5 5 2.5-1.5-7"/></svg></span></div>
+            <div class="tile-body">
+              <p class="tile-kicker" data-i18n="about.certs">Certificazioni Google</p>
+              <ul class="cert-list">
+                <li><a href="assets/certificates/google-ai-professional.pdf" target="_blank" rel="noopener" title="Google AI Professional Certificate">
+                  <svg aria-hidden="true"><use href="#badge-ai"/></svg>
+                  <span class="cert-name">AI Professional</span>
+                  <span class="status done"><span class="dot"></span><span data-i18n="cert.earned">Conseguita</span></span>
+                </a></li>
+                <li><a href="#skills" title="Google Cybersecurity Professional Certificate">
+                  <svg aria-hidden="true"><use href="#badge-cyber"/></svg>
+                  <span class="cert-name">Cybersecurity</span>
+                  <span class="status"><span class="dot"></span><span data-i18n="cert.progress">In corso</span></span>
+                </a></li>
+                <li><a href="#skills" title="Google Network Security">
+                  <svg aria-hidden="true"><use href="#badge-network"/></svg>
+                  <span class="cert-name">Network Security</span>
+                  <span class="status"><span class="dot"></span><span data-i18n="cert.progress">In corso</span></span>
+                </a></li>
+              </ul>
+            </div>
+          </article>
+          <article class="tile tile-interest reveal">
+            <div class="tile-top"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8 19.5 7v10L12 21.2 4.5 17V7z"/><path d="M4.5 7 12 11.2 19.5 7M12 11.2v10"/></svg></span></div>
+            <div class="tile-body">
+              <p class="tile-kicker" data-i18n="about.passion">Interessi</p>
+              <h3>Crypto &amp; Blockchain</h3>
+              <p data-i18n="about.passionText">Co-fondatore di NodeOf Cosmonauts, validator nell'ecosistema Cosmos.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="sec-head sec-left">
+          <span class="sec-ghost" aria-hidden="true" data-i18n="nav.exp">Esperienza</span>
+          <div class="sec-heading">
+            <p class="sec-eyebrow reveal" data-i18n="eb.exp">Il mio percorso</p>
+            <h2 class="sec-title reveal" data-i18n="nav.exp">Esperienza</h2>
+          </div>
+        </div>
+        <div class="timeline-wrap" id="timeline">
+          <span class="tl-line" aria-hidden="true"><span class="tl-fill" id="tlFill"></span></span>
+          <ol class="timeline">
+          <li class="tl-item tl-left is-current">
+            <span class="tl-node" aria-hidden="true"></span>
+            <article class="job reveal">
+              <div class="job-logo"><img src="assets/logos/unisa-seal.svg?v=e1811b68" alt="Logo Università degli Studi di Salerno" loading="lazy"></div>
+              <div class="job-body">
+                <p class="job-when" data-i18n="exp.d1">set 2025 — oggi</p>
+                <h3><span data-i18n="about.role">Funzionario Tecnico</span><span class="now"><span class="dot"></span><span data-i18n="exp.now">Attuale</span></span></h3>
+                <p class="job-org" data-i18n="about.unisaShort">Università degli Studi di Salerno</p>
+                <p data-i18n="exp.t1">Gestione delle infrastrutture informatiche e robotiche del laboratorio MIVIA AIIR e supporto tecnico alla didattica e alla ricerca: ambienti di simulazione, server di calcolo e laboratori di penetration testing.</p>
+                <ul class="tags"><li>System Administration</li><li data-i18n="exp.tag.lab">Gestione laboratori</li><li>Troubleshooting</li></ul>
+              </div>
+            </article>
+          </li>
+          <li class="tl-item tl-right">
+            <span class="tl-node" aria-hidden="true"></span>
+            <article class="job reveal">
+              <div class="job-logo"><img src="assets/logos/unisa-seal.svg?v=e1811b68" alt="Logo Università degli Studi di Salerno" loading="lazy"></div>
+              <div class="job-body">
+                <p class="job-when" data-i18n="exp.d2">apr 2026 — lug 2026</p>
+                <h3><span data-i18n="exp.r2">Esperto Disciplinare in Cybersecurity</span></h3>
+                <p class="job-org" data-i18n="about.unisaShort">Università degli Studi di Salerno</p>
+                <p data-i18n="exp.t2">Docente a contratto nell'Academy in Cybersecurity del Corso di Laurea in Ingegneria Informatica. Progettazione ed erogazione di un percorso teorico-pratico su penetration testing, ethical hacking e vulnerability assessment.</p>
+                <ul class="tags"><li>Ethical Hacking</li><li>Vulnerability Assessment</li><li data-i18n="exp.tag.teach">Docenza</li></ul>
+              </div>
+            </article>
+          </li>
+          <li class="tl-item tl-left">
+            <span class="tl-node" aria-hidden="true"></span>
+            <article class="job reveal">
+              <div class="job-logo"><img src="assets/logos/bluereply.svg" alt="Logo Blue Reply" loading="lazy"></div>
+              <div class="job-body">
+                <p class="job-when" data-i18n="exp.d3">ott 2024 — ago 2025</p>
+                <h3><span>IT Consultant</span></h3>
+                <p class="job-org">Blue Reply · Milano</p>
+                <p data-i18n="exp.t3">Sviluppo backend di microservizi Java/Spring Boot per clienti del settore assicurativo. CI/CD multi-ambiente, quality gate con SonarQube e NexusIQ, test JUnit e Mockito con coverage superiore all'85%.</p>
+                <ul class="tags"><li>Java</li><li>Spring Boot</li><li data-i18n="exp.tag.micro">Microservizi</li><li>CI/CD</li></ul>
+              </div>
+            </article>
+          </li>
+          <li class="tl-item tl-right">
+            <span class="tl-node" aria-hidden="true"></span>
+            <article class="job reveal">
+              <div class="job-logo"><img src="assets/logos/nttdata.svg" alt="Logo NTT DATA" loading="lazy"></div>
+              <div class="job-body">
+                <p class="job-when" data-i18n="exp.d4">apr 2024 — ott 2024</p>
+                <h3><span>QA Automation Engineer</span></h3>
+                <p class="job-org">NTT DATA Italia · Napoli</p>
+                <p data-i18n="exp.t4">Tesi magistrale sulle metodologie di testing per l'individuazione di vulnerabilità nei sistemi blockchain. Sviluppo di suite di test automatizzati integrate in pipeline CI/CD.</p>
+                <ul class="tags"><li>Blockchain Security</li><li>Test Automation</li><li>QA</li></ul>
+              </div>
+            </article>
+          </li>
+          <li class="tl-item tl-left">
+            <span class="tl-node" aria-hidden="true"></span>
+            <article class="job reveal">
+              <div class="job-logo"><img src="assets/logos/noc.webp" alt="Logo NodeOf Cosmonauts" loading="lazy"></div>
+              <div class="job-body">
+                <p class="job-when" data-i18n="exp.d5">gen 2022 — dic 2024</p>
+                <h3><span>Co-Founder &amp; Web Project Manager</span></h3>
+                <p class="job-org">NodeOf Cosmonauts</p>
+                <p data-i18n="exp.t5">Gestione di nodi validatori nell'ecosistema Cosmos: configurazione, hardening e monitoraggio su Linux, in cloud e on-premise. Responsabile del sito web e della comunicazione del progetto.</p>
+                <ul class="tags"><li>Cosmos</li><li>Linux</li><li>Node Hardening</li></ul>
+              </div>
+            </article>
+          </li>
+          <li class="tl-item tl-right">
+            <span class="tl-node" aria-hidden="true"></span>
+            <article class="job reveal">
+              <div class="job-logo"><img src="assets/logos/ericsson.svg" alt="Logo Ericsson" loading="lazy"></div>
+              <div class="job-body">
+                <p class="job-when" data-i18n="exp.d6">set 2021 — dic 2021</p>
+                <h3><span data-i18n="exp.r6">Tirocinio curriculare</span></h3>
+                <p class="job-org">Ericsson · Pagani</p>
+                <p data-i18n="exp.t6">Tesi triennale: rete neurale in Python per il riconoscimento dei percorsi autorizzati in area portuale da dati geospaziali, con clustering DBSCAN e K-Means.</p>
+                <ul class="tags"><li>Machine Learning</li><li>Python</li><li>Clustering</li></ul>
+              </div>
+            </article>
+          </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section edu-section" id="education">
+      <div class="container">
+        <div class="sec-head sec-right">
+          <span class="sec-ghost" aria-hidden="true" data-i18n="exp.edu">Formazione</span>
+          <div class="sec-heading">
+            <p class="sec-eyebrow reveal" data-i18n="edu.eyebrow">I miei studi</p>
+            <h2 class="sec-title reveal" data-i18n="exp.edu">Formazione</h2>
+          </div>
+        </div>
+        <div class="edu">
+          <article class="edu-card edu-featured reveal">
+            <div class="edu-logo"><img src="assets/logos/unisa-seal.svg?v=e1811b68" alt="Sigillo Università degli Studi di Salerno" loading="lazy"></div>
+            <p class="edu-when">2022 — 2024</p>
+            <h3 data-i18n="edu.lm">Laurea Magistrale con lode</h3>
+            <p class="edu-field">Software Engineering and IT Management</p>
+            <p class="edu-school" data-i18n="about.unisaShort">Università degli Studi di Salerno</p>
+            <p class="edu-thesis"><strong data-i18n="edu.thesis">Tesi:</strong> <span data-i18n="edu.t1">metodologie di testing per l'individuazione di vulnerabilità nei sistemi blockchain, in collaborazione con NTT DATA.</span></p>
+          </article>
+          <article class="edu-card reveal">
+            <div class="edu-logo"><img src="assets/logos/unisa-seal.svg?v=e1811b68" alt="Sigillo Università degli Studi di Salerno" loading="lazy"></div>
+            <p class="edu-when">2018 — 2022</p>
+            <h3 data-i18n="edu.lt">Laurea Triennale</h3>
+            <p class="edu-field" data-i18n="edu.ltName">Scienze e Tecnologie Informatiche</p>
+            <p class="edu-school" data-i18n="about.unisaShort">Università degli Studi di Salerno</p>
+            <p class="edu-thesis"><strong data-i18n="edu.thesis">Tesi:</strong> <span data-i18n="edu.t2">rete neurale per il riconoscimento dei percorsi autorizzati in area portuale, in collaborazione con Ericsson.</span></p>
+          </article>
+          <article class="edu-card reveal">
+            <div class="edu-logo edu-logo-square"><img src="assets/logos/marconi.webp" alt="Logo IIS G. Marconi" loading="lazy"></div>
+            <p class="edu-when">2013 — 2018</p>
+            <h3 data-i18n="edu.dip">Diploma</h3>
+            <p class="edu-field" data-i18n="edu.dipName">Informatica</p>
+            <p class="edu-school">ITIS “G. Marconi”</p>
+            <p class="edu-thesis"><strong data-i18n="edu.exam">Esame di Stato:</strong> <span data-i18n="edu.t3">progettazione e sviluppo di una web application per la prenotazione delle camere di un hotel.</span></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="sec-head sec-left">
+          <span class="sec-ghost" aria-hidden="true" data-i18n="nav.projects">Progetti</span>
+          <div class="sec-heading">
+            <p class="sec-eyebrow reveal" data-i18n="eb.projects">Cosa ho costruito</p>
+            <h2 class="sec-title reveal" data-i18n="nav.projects">Progetti</h2>
+          </div>
+        </div>
+        <p class="lead reveal" data-i18n="projects.lead">Una selezione di progetti personali e accademici in cybersecurity, software engineering e blockchain.</p>
+
+        <div class="fz-track" id="fzTrack">
+          <div class="fz-stage">
+            <div class="fz-glow" aria-hidden="true"></div>
+            <div class="fz-scene">
+              <p class="fz-term" aria-hidden="true"><span class="fz-prompt">$</span> <span class="fz-typed" data-text="dryflash run firmware.dfu"></span><span class="fz-caret">_</span></p>
+              <a class="fz-device" href="https://app.dryflash.workers.dev/" target="_blank" rel="noopener" aria-label="Prova dryflash, l’emulatore di Flipper Zero">
+                <img src="assets/img/flipper.webp" width="532" height="340" decoding="async" alt="Flipper Zero in pixel art">
+                <span class="fz-screen" aria-hidden="true"></span>
+                <span class="fz-shine" aria-hidden="true"></span>
+                <span class="fz-hint" aria-hidden="true" data-i18n="fz.hint">Clicca per provarlo ↗</span>
+              </a>
+              <div class="fz-copy">
+                <p class="fz-eyebrow" data-i18n="fz.eyebrow">In evidenza · Embedded Security</p>
+                <h3 class="fz-title">dryflash. <br><span class="fz-accent" data-i18n="fz.title">Flipper Zero nel browser.</span></h3>
+                <p class="fz-text" data-i18n="fz.text">Emulatore open source dello STM32WB55 in Rust e WebAssembly: avvia i firmware reali del Flipper Zero direttamente nel browser e ne rileva crash, fault e blocchi prima del flash sul dispositivo.</p>
+                <p class="card-tag">Rust · WebAssembly · TypeScript · CI</p>
+                <div class="fz-actions">
+                  <a class="btn btn-primary fz-cta" href="https://app.dryflash.workers.dev/" target="_blank" rel="noopener" data-i18n="fz.cta">Prova l’emulatore ↗</a>
+                  <a class="btn btn-secondary fz-code" href="https://github.com/vincenzo-esposit0/dryflash-FZ" target="_blank" rel="noopener" data-i18n="fz.code">Codice sorgente</a>
+                </div>
+                <a class="fz-companion" href="https://esposito-vincenzo.it/flipper-zero-firmware-hub/" target="_blank" rel="noopener">
+                  <span class="fz-companion-label" data-i18n="fz.hubLabel">Dallo stesso ecosistema</span>
+                  <span class="fz-companion-name">Flipper Zero Firmware Hub ↗</span>
+                  <span class="fz-companion-text" data-i18n="fz.hubText">Catalogo didattico che confronta firmware e repository, con guide all’installazione.</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="projects-head reveal">
+          <h3 class="projects-sub" data-i18n="projects.others">Altri progetti.</h3>
+          <p data-i18n="projects.othersLead">Compilatori, penetration testing, gestione di progetto, web e dApp.</p>
+        </div>
+        <div class="projects projects-after">
+          <!-- schede:progetti inizio — generato da scripts/genera-schede.py a partire da data/progetti.json: non modificare a mano -->
+          <a class="card reveal" href="https://github.com/vincenzo-esposit0/NewLang_Compiler" target="_blank" rel="noopener">
+            <div class="card-media media-newlang">
+              <img class="app-icon" src="assets/logos/newlang.svg?v=0f137598" alt="Logo NewLang" width="132" height="132">
+            </div>
+            <div class="card-body">
+              <p class="card-tag" data-en="Compilers · Java">Compilatori · Java</p>
+              <h3>NewLang Compiler</h3>
+              <p data-en="Compiler for the NewLang language: syntax and semantic analysis, scoping and translation to C.">Compilatore per il linguaggio NewLang: analisi sintattica e semantica, scoping e traduzione in C.</p>
+              <span class="card-go"><span data-i18n="p.go.repo">Codice su GitHub</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            </div>
+          </a>
+          <a class="card reveal" href="https://github.com/vincenzo-esposit0/Web_Machine_N7" target="_blank" rel="noopener">
+            <div class="card-media media-n7">
+              <img class="app-icon" src="assets/logos/webmachine-n7.svg?v=c880cff0" alt="Logo Web Machine N7" width="132" height="132">
+            </div>
+            <div class="card-body">
+              <p class="card-tag">Penetration Testing · Kali Linux</p>
+              <h3>Web Machine (N7)</h3>
+              <p data-en="Ethical penetration test of the vulnerable Web Machine (N7): from reconnaissance and port scanning to vulnerability mapping, exploitation and post-exploitation, with a final report.">Penetration test etico della macchina vulnerabile Web Machine (N7): dalla ricognizione e scansione delle porte al vulnerability mapping, fino a exploitation e post-exploitation, con report finale.</p>
+              <span class="card-go"><span data-i18n="p.go.repo">Codice su GitHub</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            </div>
+          </a>
+          <a class="card reveal" href="https://github.com/vincenzo-esposit0/C07_SmartCargo" target="_blank" rel="noopener">
+            <div class="card-media media-cargo">
+              <img class="app-icon" src="assets/logos/smartcargo.webp?v=ea9fe5b8" alt="Logo SmartCargo" width="132" height="132">
+            </div>
+            <div class="card-body">
+              <p class="card-tag">Project Management · Python</p>
+              <h3>SmartCargo</h3>
+              <p data-en="Co-Project Manager of a six-developer team building a web app for the Port of Valencia: vehicle tracking, optimised routes and reports.">Co-Project Manager di un team di sei sviluppatori per una web app a supporto del Porto di Valencia: tracciamento dei mezzi, percorsi ottimizzati e report.</p>
+              <span class="card-go"><span data-i18n="p.go.repo">Codice su GitHub</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            </div>
+          </a>
+          <a class="card reveal" href="https://esposito-vincenzo.it/Unisa-SpinOffs/" target="_blank" rel="noopener">
+            <div class="card-media media-spinoff">
+              <img class="app-icon app-icon-pad" src="assets/logos/unisa-seal.svg?v=e1811b68" alt="Logo Università degli Studi di Salerno" width="132" height="132">
+            </div>
+            <div class="card-body">
+              <p class="card-tag">Web · React · TypeScript</p>
+              <h3>UNISA Spin-off</h3>
+              <p data-en="Proof of Concept for the redesign of the University of Salerno spin-off page, with search by sector and incubation status.">Proof of Concept per il restyling della pagina degli spin-off dell’Università di Salerno, con ricerca per settore e stato di incubazione.</p>
+              <span class="card-go"><span data-i18n="w.site">Visita il sito</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            </div>
+          </a>
+          <a class="card reveal" href="https://github.com/vincenzo-esposit0/AvatarMarket" target="_blank" rel="noopener">
+            <div class="card-media media-avatar">
+              <img class="app-icon" src="assets/logos/avatarmarket.svg?v=409397f1" alt="Logo Avatar Market" width="132" height="132">
+            </div>
+            <div class="card-body">
+              <p class="card-tag">DApp · Solidity · Web3.js</p>
+              <h3>Avatar Market</h3>
+              <p data-en="Decentralised application for buying Cosmos-themed NFT avatars, with Solidity smart contracts, Truffle, Ganache and MetaMask.">Applicazione decentralizzata per l'acquisto di avatar NFT a tema Cosmos, con smart contract in Solidity, Truffle, Ganache e MetaMask.</p>
+              <span class="card-go"><span data-i18n="p.go.repo">Codice su GitHub</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            </div>
+          </a>
+          <a class="card reveal" href="https://drive.google.com/file/d/1XRBWm9OJ0BUpnDhiXuPnqbssEK-SQ_Fk/view" target="_blank" rel="noopener">
+            <div class="card-media media-caz">
+              <img class="app-icon" src="assets/logos/cleanairzone.svg?v=fdad152b" alt="Logo Clean Air Zone" width="132" height="132">
+            </div>
+            <div class="card-body">
+              <p class="card-tag">Database NoSQL</p>
+              <h3>Clean Air Zone</h3>
+              <p data-en="Data modelling and querying on a NoSQL database.">Modellazione e interrogazione di dati su database NoSQL.</p>
+              <span class="card-go"><span data-i18n="p.go.doc">Leggi il documento</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            </div>
+          </a>
+          <!-- schede:progetti fine -->
+        </div>
+
+        <p class="more reveal"><a class="link-arrow" href="https://github.com/vincenzo-esposit0" target="_blank" rel="noopener" data-i18n="projects.more">Tutti i repository su GitHub</a></p>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="sec-head sec-right">
+          <span class="sec-ghost" aria-hidden="true" data-i18n="nav.work">Lavori</span>
+          <div class="sec-heading">
+            <p class="sec-eyebrow reveal" data-i18n="eb.work">Con chi ho collaborato</p>
+            <h2 class="sec-title reveal" data-i18n="nav.work">Lavori</h2>
+          </div>
+        </div>
+        <div class="clients">
+          <!-- schede:lavori inizio — generato da scripts/genera-schede.py a partire da data/lavori.json: non modificare a mano -->
+          <a class="client reveal" href="https://tapreview-it.pages.dev/" target="_blank" rel="noopener" style="--brand-a: #3a3a44; --brand-b: #111114;">
+            <div class="client-brand"><span class="client-logo client-logo-full"><img src="assets/logos/tapreview.svg?v=ce313270" alt="Logo TapReview" loading="lazy"></span></div>
+            <div class="client-body">
+              <h3>TapReview</h3>
+              <p data-en="Landing page for selling NFC products for Google reviews.">Landing page per la vendita di prodotti NFC dedicati alle recensioni Google.</p>
+              <span class="link-arrow" data-i18n="w.site">Visita il sito</span>
+            </div>
+          </a>
+          <a class="client reveal" href="https://www.thermexitalia.it/" target="_blank" rel="noopener" style="--brand-a: #ff5a5f; --brand-b: #c8001a;">
+            <div class="client-brand"><span class="client-logo"><img src="assets/logos/thermex.webp?v=c790522a" alt="Logo Thermex" loading="lazy"></span></div>
+            <div class="client-body">
+              <h3>Thermex Italia</h3>
+              <p data-en="Corporate website.">Sito web aziendale.</p>
+              <span class="link-arrow" data-i18n="w.site">Visita il sito</span>
+            </div>
+          </a>
+          <a class="client reveal" href="https://nodeofcosmonauts.pages.dev/" target="_blank" rel="noopener" style="--brand-a: #3b4fd8; --brand-b: #120f3a;">
+            <div class="client-brand"><span class="client-logo"><img src="assets/logos/noc.webp?v=a49268e9" alt="Logo Node of Cosmonauts" loading="lazy"></span></div>
+            <div class="client-body">
+              <h3>Node of Cosmonauts</h3>
+              <p data-en="Website for the Cosmos validator I co-founded.">Sito web del validator nell'ecosistema Cosmos di cui sono co-fondatore.</p>
+              <span class="link-arrow" data-i18n="w.site">Visita il sito</span>
+            </div>
+          </a>
+          <a class="client reveal" href="https://ilmondodicate-it.pages.dev/" target="_blank" rel="noopener" style="--brand-a: #c3d8bc; --brand-b: #7d9f78;">
+            <div class="client-brand"><span class="client-logo client-logo-zoom"><img src="assets/logos/cate.webp?v=69983dc2" alt="Logo Il mondo di Cate" loading="lazy"></span></div>
+            <div class="client-body">
+              <h3>Il mondo di Cate</h3>
+              <p data-en="Showcase website for a wedding &amp;amp; event planner.">Sito vetrina per una wedding &amp; event planner.</p>
+              <span class="link-arrow" data-i18n="w.site">Visita il sito</span>
+            </div>
+          </a>
+          <!-- schede:lavori fine -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="sec-head sec-left">
+          <span class="sec-ghost" aria-hidden="true" data-i18n="nav.skills">Competenze</span>
+          <div class="sec-heading">
+            <p class="sec-eyebrow reveal" data-i18n="eb.skills">Cosa so fare</p>
+            <h2 class="sec-title reveal" data-i18n="nav.skills">Competenze</h2>
+          </div>
+        </div>
+        <h3 class="sec-sub reveal" data-i18n="skills.stackTitle">Stack e competenze.</h3>
+
+        <div class="skills">
+          <div class="skill-group sg-cyber reveal">
+            <div class="sg-head"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8 7.5 9.5 4.4-1.5 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span><h3>Cybersecurity</h3></div>
+            <ul><li>Penetration Testing</li><li>Ethical Hacking</li><li>Vulnerability Assessment</li><li>SIEM</li><li>Cyber Risk</li><li>Network Scanning</li></ul>
+          </div>
+          <div class="skill-group sg-se reveal">
+            <div class="sg-head"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><h3 data-i18n="skills.se">Ingegneria del Software</h3></div>
+            <ul><li>Java</li><li>Spring Boot</li><li data-i18n="exp.tag.micro">Microservizi</li><li>Python</li><li>JUnit &amp; Mockito</li><li>Debug</li></ul>
+          </div>
+          <div class="skill-group sg-ops reveal">
+            <div class="sg-head"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="7" rx="2"/><rect x="3.5" y="13" width="17" height="7" rx="2"/><path d="M7.5 7.5h.01M7.5 16.5h.01M11 7.5h5M11 16.5h5"/></svg></span><h3 data-i18n="skills.ops">DevOps &amp; Sistemi</h3></div>
+            <ul><li>CI/CD</li><li>SonarQube</li><li>NexusIQ</li><li>Linux</li><li>System Administration</li><li>Git</li></ul>
+          </div>
+          <div class="skill-group sg-data reveal">
+            <div class="sg-head"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><path d="M10 10h4v4h-4zM9 3.5v3M15 3.5v3M9 17.5v3M15 17.5v3M3.5 9h3M3.5 15h3M17.5 9h3M17.5 15h3"/></svg></span><h3 data-i18n="skills.data">AI, Dati &amp; Blockchain</h3></div>
+            <ul><li>Machine Learning</li><li>Clustering</li><li data-i18n="skills.nosql">Database NoSQL</li><li>Cosmos SDK</li><li>Blockchain Security</li></ul>
+          </div>
+        </div>
+
+        <h3 class="sec-sub reveal" data-i18n="skills.certTitle">Certificazioni.</h3>
+
+        <div class="certs">
+          <a class="cert cert-link reveal" href="assets/certificates/google-ai-professional.pdf" target="_blank" rel="noopener">
+            <div class="cert-top"><svg class="cert-badge" aria-hidden="true"><use href="#badge-ai"/></svg></div>
+            <p class="cert-issuer">Google · Coursera</p>
+            <h3>AI Professional Certificate</h3>
+            <p class="cert-status status done"><span class="dot"></span><span data-i18n="cert.earnedOn">Conseguita a luglio 2026</span></p>
+            <p class="cert-view" data-i18n="cert.view">Vedi il certificato ↗</p>
+          </a>
+          <article class="cert reveal">
+            <div class="cert-top"><svg class="cert-badge" aria-hidden="true"><use href="#badge-cyber"/></svg></div>
+            <p class="cert-issuer">Google</p>
+            <h3>Cybersecurity Professional Certificate</h3>
+            <p class="cert-done"><span data-i18n="cert.done">Completato:</span> Foundations of Cybersecurity</p>
+            <p class="cert-status status"><span class="dot"></span><span data-i18n="cert.progress">In corso</span></p>
+          </article>
+          <article class="cert reveal">
+            <div class="cert-top"><svg class="cert-badge" aria-hidden="true"><use href="#badge-network"/></svg></div>
+            <p class="cert-issuer">Google</p>
+            <h3>Network Security</h3>
+            <p class="cert-status status"><span class="dot"></span><span data-i18n="cert.progress">In corso</span></p>
+          </article>
+          <article class="cert cert-more reveal">
+            <div class="cert-top"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="m8.5 13.5-1.5 7 5-2.5 5 2.5-1.5-7"/></svg></span></div>
+            <p class="cert-issuer">Learnn</p>
+            <h3 data-i18n="cert.otherTitle">Altre certificazioni</h3>
+            <div class="cert-chips">
+              <a class="cert-chip" href="assets/certificates/learnn-web3.png" target="_blank" rel="noopener" title="Learnn · Web 3.0 · 17-11-2023">Web 3.0 ↗</a>
+              <a class="cert-chip" href="assets/certificates/learnn-cybersecurity.png" target="_blank" rel="noopener" title="Learnn · Cybersecurity · 11-12-2023">Cybersecurity ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact contact-show" id="contact">
+      <div class="container">
+        <div class="sec-head sec-center">
+          <span class="sec-ghost" aria-hidden="true" data-i18n="nav.contact">Contatti</span>
+          <div class="sec-heading">
+            <p class="sec-eyebrow reveal" data-i18n="eb.contact">Scrivimi</p>
+            <h2 class="sec-title reveal" data-i18n="nav.contact">Contatti</h2>
+          </div>
+        </div>
+      </div>
+      <div class="show-track" id="showTrack">
+        <div class="show-stage">
+          <div class="show-glow" aria-hidden="true"></div>
+          <h3 class="show-title" aria-hidden="true" data-i18n="contact.title">Lavoriamo <span class="gradient-text">insieme.</span></h3>
+          <div class="show-scene">
+            <figure class="show-device">
+              <img src="assets/img/vincenzo-pixel.jpg" width="800" height="800" decoding="async" alt="Vincenzo Esposito in pixel art con un robot che saluta">
+              <span class="show-eye show-eye-l" aria-hidden="true"></span>
+              <span class="show-eye show-eye-r" aria-hidden="true"></span>
+              <span class="show-shine" aria-hidden="true"></span>
+              <span class="pixel-bubble" aria-hidden="true" data-i18n="contact.hello">Ciao!</span>
+            </figure>
+            <div class="show-copy">
+              <h3 class="show-copy-title" data-i18n="contact.title">Lavoriamo <span class="gradient-text">insieme.</span></h3>
+              <p class="lead" data-i18n="contact.lead">Disponibile per progetti, collaborazioni e consulenze in ambito software e cybersecurity.</p>
+              <div class="socials">
+                <a class="social-pill sp-gmail" href="mailto:esposito.vincenzo.it@gmail.com"><span class="sp-icon" aria-hidden="true"><svg viewBox="52 42 88 66"><path fill="#4285f4" d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6"/><path fill="#34a853" d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15"/><path fill="#fbbc04" d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2"/><path fill="#ea4335" d="M72 74V48l24 18 24-18v26L96 92"/><path fill="#c5221f" d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2"/></svg></span><span>Gmail</span></a>
+                <a class="social-pill sp-linkedin" href="https://www.linkedin.com/in/vincenzo-e/" target="_blank" rel="noopener"><span class="sp-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.94 8.5H3.56V20h3.38V8.5ZM5.25 3a1.96 1.96 0 1 0 0 3.92 1.96 1.96 0 0 0 0-3.92ZM20.44 13.4c0-3.1-1.66-4.54-3.87-4.54a3.34 3.34 0 0 0-3.03 1.67V8.5h-3.38V20h3.38v-5.69c0-1.5.28-2.95 2.14-2.95 1.83 0 1.86 1.71 1.86 3.05V20h3.38l-.48-6.6Z"/></svg></span><span>LinkedIn</span></a>
+                <a class="social-pill sp-github" href="https://github.com/vincenzo-esposit0" target="_blank" rel="noopener"><span class="sp-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5a9.75 9.75 0 0 0-3.08 19c.49.09.67-.21.67-.47v-1.7c-2.72.6-3.3-1.31-3.3-1.31-.44-1.13-1.08-1.43-1.08-1.43-.89-.6.07-.6.07-.6.98.07 1.5 1.01 1.5 1.01.87 1.5 2.29 1.06 2.85.81.09-.63.34-1.06.62-1.31-2.17-.25-4.46-1.09-4.46-4.83 0-1.07.38-1.94 1.01-2.62-.1-.25-.44-1.24.1-2.59 0 0 .82-.26 2.68 1a9.3 9.3 0 0 1 4.88 0c1.86-1.26 2.68-1 2.68-1 .53 1.35.2 2.34.1 2.59.63.68 1.01 1.55 1.01 2.62 0 3.75-2.3 4.58-4.48 4.82.35.3.67.9.67 1.81v2.68c0 .26.18.57.68.47A9.75 9.75 0 0 0 12 2.5Z"/></svg></span><span>GitHub</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>Copyright © <span id="year">2026</span> Vincenzo Esposito. <span data-i18n="footer.rights">Tutti i diritti riservati.</span></p>
+      <div class="footer-actions">
+        <button class="motion-toggle" type="button" role="switch" aria-checked="true" id="motionToggle">
+          <span class="mt-track" aria-hidden="true"><span class="mt-thumb"></span></span>
+          <span data-i18n="footer.motion">Animazioni</span>
+        </button>
+        <p><a href="#top" data-i18n="footer.top">Torna su ↑</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/gsap/gsap.min.js"></script>
+  <script src="assets/vendor/gsap/ScrollTrigger.min.js"></script>
+  <script src="assets/vendor/gsap/SplitText.min.js"></script>
+  <script src="assets/vendor/lenis/lenis.min.js"></script>
+  <script src="assets/js/script.js?v=f2ce9ef5"></script>
+  <script src="assets/js/motion.js?v=1bee2806"></script>
+</body>
+</html>

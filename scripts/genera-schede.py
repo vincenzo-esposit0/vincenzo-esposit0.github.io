@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Scrive le card di Progetti e Lavori in index.html a partire dai file dati.
+"""Scrive le card di Progetti e Lavori in docs/index.html a partire dai file dati.
 
   data/progetti.json -> card di "Altri progetti" (i progetti "in evidenza" hanno
                         una scena fatta su misura: qui si controllano solo i link)
@@ -23,7 +23,8 @@ from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGE = ROOT / 'index.html'
+SITE = ROOT / 'docs'          # cartella pubblicata da GitHub Pages
+PAGE = SITE / 'index.html'
 ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>'
 # Testo del pulsante delle card progetto: chiavi già tradotte nel dizionario di script.js
 BUTTONS = {
