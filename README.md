@@ -78,6 +78,8 @@ vincenzo-esposit0.github.io/
 │   ├── favicon.svg
 │   ├── flipper.webp        # Flipper Zero in pixel art
 │   └── vincenzo-pixel.jpg  # Ritratto in pixel art della sezione Contatti
+├── amalfi-off-season/      # Rinvio dal vecchio indirizzo di Amalfi Off Season
+├── 404.html                # Pagina "non trovata" e rinvio dei vecchi indirizzi
 ├── index.html              # Contenuti della pagina (testi in italiano)
 ├── styles.css              # Stili, temi e layout responsive
 ├── script.js               # Navigazione, traduzioni EN, tema, scene allo scroll
@@ -121,11 +123,37 @@ Il file `.nojekyll` disattiva l'elaborazione Jekyll, quindi i file vengono servi
 ### Progetti sotto lo stesso dominio
 I siti GitHub Pages degli altri repository ereditano il dominio di questo sito e sono raggiungibili come sottocartelle:
 
-- [esposito-vincenzo.it/Unisa-SpinOffs/](https://esposito-vincenzo.it/Unisa-SpinOffs/)
-- [esposito-vincenzo.it/flipper-zero-firmware-hub/](https://esposito-vincenzo.it/flipper-zero-firmware-hub/)
-- [esposito-vincenzo.it/AvatarMarket/](https://esposito-vincenzo.it/AvatarMarket/)
+| Progetto | Indirizzo |
+|---|---|
+| Unisa-SpinOffs | [esposito-vincenzo.it/Unisa-SpinOffs/](https://esposito-vincenzo.it/Unisa-SpinOffs/) |
+| flipper-zero-firmware-hub | [esposito-vincenzo.it/flipper-zero-firmware-hub/](https://esposito-vincenzo.it/flipper-zero-firmware-hub/) |
+| AvatarMarket | [esposito-vincenzo.it/AvatarMarket/](https://esposito-vincenzo.it/AvatarMarket/) |
+| AmalfiOffSeason.it | [esposito-vincenzo.it/AmalfiOffSeason.it/](https://esposito-vincenzo.it/AmalfiOffSeason.it/) |
+| Interactive-Ticket | [esposito-vincenzo.it/Interactive-Ticket/](https://esposito-vincenzo.it/Interactive-Ticket/) |
+| Sepron-Restyling | [esposito-vincenzo.it/Sepron-Restyling/](https://esposito-vincenzo.it/Sepron-Restyling/) |
 
 Per questo il dominio deve restare configurato su questo repository: spostarlo altrove renderebbe irraggiungibili anche questi indirizzi.
+
+### Progetti fuori dal dominio
+Restano sugli indirizzi di Cloudflare i progetti che non sono pubblicati con GitHub Pages:
+
+| Progetto | Indirizzo | Motivo |
+|---|---|---|
+| dryflash | [app.dryflash.workers.dev](https://app.dryflash.workers.dev/) | App su Cloudflare Workers |
+| Il Mondo di Cate | [ilmondodicate-it.pages.dev](https://ilmondodicate-it.pages.dev/) | Sito di un cliente |
+| Node of Cosmonauts | [nodeofcosmonauts.pages.dev](https://nodeofcosmonauts.pages.dev/) | Sito di un progetto condiviso |
+| TapReview | [tapreview-it.pages.dev](https://tapreview-it.pages.dev/) | Prodotto con un marchio proprio |
+
+### Regole per i nuovi progetti
+- **Dove**: i progetti personali pubblicati con GitHub Pages stanno sotto `esposito-vincenzo.it`. I siti di clienti e i prodotti con un marchio proprio non vanno sotto il dominio personale: restano su `pages.dev` finché non hanno un dominio loro.
+- **Nomi**: il nome del repository diventa il nome della sottocartella. Per i nuovi progetti si usa il minuscolo con i trattini (`nome-progetto`). I repository esistenti non vengono rinominati, perché ogni cambio rompe i link già in giro.
+- **Rinomina**: se un repository viene rinominato, aggiungere il vecchio percorso in `404.html` (elenco `moved`) e creare una pagina di rinvio nella cartella con il vecchio nome, come `amalfi-off-season/`.
+
+### Pagina 404 e vecchi indirizzi
+GitHub Pages non permette redirect 301, quindi i vecchi indirizzi sono gestiti così:
+
+- `amalfi-off-season/index.html` rimanda subito a `/AmalfiOffSeason.it/`, il nome del repository dal 14 novembre 2026. Il rinvio è immediato e la pagina indica a Google l'indirizzo giusto.
+- `404.html` porta i link più profondi del vecchio percorso (`/amalfi-off-season/…`) alla pagina corrispondente e corregge le sottocartelle scritte con maiuscole diverse (per esempio `/unisa-spinoffs/`). Per tutti gli altri indirizzi mostra una pagina "non trovata" nello stile del sito, in italiano o in inglese.
 
 ## Licenza
 
