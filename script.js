@@ -171,6 +171,7 @@ const en = {
   'edu.dipName': 'Computer Science',
   'footer.rights': 'All rights reserved.',
   'footer.top': 'Back to top ↑',
+  'footer.motion': 'Animations',
 };
 
 const i18nNodes = document.querySelectorAll('[data-i18n]');
@@ -254,6 +255,7 @@ updateTimeline();
 // Liquid glass: il riflesso segue il puntatore
 const glassSelector = '.tile, .card, .client, .job, .edu-card, .cert, .skill-group, .btn-primary';
 document.addEventListener('pointermove', e => {
+  if (document.documentElement.classList.contains('no-motion')) return;
   const el = e.target.closest(glassSelector);
   if (!el) return;
   const r = el.getBoundingClientRect();
@@ -264,7 +266,35 @@ document.addEventListener('pointermove', e => {
 // Contatti: presentazione guidata dallo scroll
 const showTrack = document.getElementById('showTrack');
 const showStage = showTrack.querySelector('.show-stage');
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+// Animazioni disattivate: impostazione di sistema o pulsante nel footer (classe messa nel <head>)
+const reduceMotion = { get matches() { return document.documentElement.classList.contains('no-motion'); } };
+const motionToggle = document.getElementById('motionToggle');
+if (motionToggle) {
+  motionToggle.setAttribute('aria-checked', String(!reduceMotion.matches));
+  motionToggle.addEventListener('click', () => {
+    try { localStorage.setItem('motion', reduceMotion.matches ? 'on' : 'off'); } catch (e) {}
+    // Ricarica e torna al footer: le scene a scroll si ricostruiscono da zero nel nuovo stato.
+    // La pagina cambia altezza, quindi la vecchia posizione di scroll non va ripristinata.
+    try { sessionStorage.setItem('motionBack', '1'); } catch (e) {}
+    history.scrollRestoration = 'manual';
+    location.reload();
+  });
+  let back = null;
+  try { back = sessionStorage.getItem('motionBack'); sessionStorage.removeItem('motionBack'); } catch (e) {}
+  // Dopo il load (e dopo il ricalcolo delle scene in motion.js) la pagina ha l'altezza definitiva
+  // (le scene si ricalcolano ancora per qualche istante: si ripete dopo 400 ms)
+  const toFooter = () => {
+    window.lenis?.resize();
+    const top = document.documentElement.scrollHeight - innerHeight;
+    (window.lenis ? lenis.scrollTo(top, { immediate: true, force: true }) : scrollTo(0, top));
+  };
+  if (back) addEventListener('load', () => setTimeout(() => {
+    toFooter();
+    setTimeout(toFooter, 400);
+    motionToggle.focus({ preventScroll: true });
+    history.scrollRestoration = 'auto';
+  }, 0));
+}
 const span = (p, a, b) => Math.min(1, Math.max(0, (p - a) / (b - a)));
 const ease = t => 1 - Math.pow(1 - t, 3);
 let showTicking = false;

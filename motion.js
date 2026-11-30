@@ -6,11 +6,14 @@
   document.documentElement.classList.add('gsap-on');
 
   const mm = gsap.matchMedia();
+  // Animazioni attive o no: classe .no-motion decisa nel <head> (sistema o pulsante nel footer)
+  const off = document.documentElement.classList.contains('no-motion');
+  const MOTION = off ? 'not all' : 'all', NO_MOTION = off ? 'all' : 'not all';
   const ease = 'power3.out';
 
   // Scroll fluido con Lenis, sincronizzato con il ticker di GSAP.
   // Solo con mouse/trackpad: su touch resta lo scroll nativo del telefono.
-  mm.add('(prefers-reduced-motion: no-preference)', () => {
+  mm.add(MOTION, () => {
     if (!window.Lenis) return;
     const lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1 });
     window.lenis = lenis;
@@ -41,7 +44,7 @@
     };
   });
 
-  mm.add('(prefers-reduced-motion: no-preference)', () => {
+  mm.add(MOTION, () => {
     // Elementi animati in modo dedicato, esclusi dal reveal generico
     const hero = document.querySelector('.hero');
     const heroTitle = hero.querySelector('.hero-title');
@@ -170,7 +173,7 @@
   });
 
   // Movimento ridotto: tutto visibile subito
-  mm.add('(prefers-reduced-motion: reduce)', () => {
+  mm.add(NO_MOTION, () => {
     document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
   });
 
