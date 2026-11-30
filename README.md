@@ -129,8 +129,6 @@ I siti GitHub Pages degli altri repository ereditano il dominio di questo sito e
 | flipper-zero-firmware-hub | [esposito-vincenzo.it/flipper-zero-firmware-hub/](https://esposito-vincenzo.it/flipper-zero-firmware-hub/) |
 | AvatarMarket | [esposito-vincenzo.it/AvatarMarket/](https://esposito-vincenzo.it/AvatarMarket/) |
 | AmalfiOffSeason.it | [esposito-vincenzo.it/AmalfiOffSeason.it/](https://esposito-vincenzo.it/AmalfiOffSeason.it/) |
-| Interactive-Ticket | [esposito-vincenzo.it/Interactive-Ticket/](https://esposito-vincenzo.it/Interactive-Ticket/) |
-| Sepron-Restyling | [esposito-vincenzo.it/Sepron-Restyling/](https://esposito-vincenzo.it/Sepron-Restyling/) |
 
 Per questo il dominio deve restare configurato su questo repository: spostarlo altrove renderebbe irraggiungibili anche questi indirizzi.
 
