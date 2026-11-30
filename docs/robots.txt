@@ -1,0 +1,5 @@
+# Vale per tutto il dominio, compresi i progetti pubblicati come sottocartelle
+User-agent: *
+Allow: /
+
+Sitemap: https://esposito-vincenzo.it/sitemap.xml

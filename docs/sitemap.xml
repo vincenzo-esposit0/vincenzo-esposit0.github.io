@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Pagine del dominio da far conoscere ai motori di ricerca. La home ha tre indirizzi:
+     ?lang=it e ?lang=en per le due lingue, e quello senza parametro che sceglie la lingua del visitatore. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://esposito-vincenzo.it/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://esposito-vincenzo.it/?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://esposito-vincenzo.it/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://esposito-vincenzo.it/"/>
+  </url>
+  <url>
+    <loc>https://esposito-vincenzo.it/?lang=it</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://esposito-vincenzo.it/?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://esposito-vincenzo.it/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://esposito-vincenzo.it/"/>
+  </url>
+  <url>
+    <loc>https://esposito-vincenzo.it/?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://esposito-vincenzo.it/?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://esposito-vincenzo.it/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://esposito-vincenzo.it/"/>
+  </url>
+  <!-- Progetti pubblicati sotto il dominio (repository separati) -->
+  <url><loc>https://esposito-vincenzo.it/flipper-zero-firmware-hub/</loc></url>
+  <url><loc>https://esposito-vincenzo.it/Unisa-SpinOffs/</loc></url>
+  <url><loc>https://esposito-vincenzo.it/AvatarMarket/</loc></url>
+  <url><loc>https://esposito-vincenzo.it/AmalfiOffSeason.it/</loc></url>
+</urlset>

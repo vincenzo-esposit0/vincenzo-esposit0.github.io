@@ -6,14 +6,34 @@
   <title>Vincenzo Esposito</title>
   <meta name="description" content="Vincenzo Esposito — Software Engineer e Cybersecurity Specialist. Funzionario Tecnico all'Università degli Studi di Salerno.">
   <meta name="theme-color" content="#fbfbfd" id="themeColor">
-  <meta property="og:title" content="Vincenzo Esposito">
-  <meta property="og:description" content="Software Engineer · Cybersecurity Specialist. The future is now.">
-  <meta property="og:image" content="https://avatars.githubusercontent.com/u/72707004?v=4">
+  <!-- Anteprima dei link (WhatsApp, LinkedIn, Telegram, X…). Immagine: originali/anteprima-social.html -> scripts/genera-anteprima.py -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Vincenzo Esposito">
+  <meta property="og:title" content="Vincenzo Esposito — Software Engineer · Cybersecurity Specialist">
+  <meta property="og:description" content="Progetti, esperienze e collaborazioni in ambito software e sicurezza informatica. Funzionario Tecnico all'Università degli Studi di Salerno.">
+  <meta property="og:image" content="https://esposito-vincenzo.it/assets/img/anteprima-social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Vincenzo Esposito, Software Engineer e Cybersecurity Specialist, con il ritratto in pixel art">
   <meta property="og:url" content="https://esposito-vincenzo.it/">
-  <link rel="canonical" href="https://esposito-vincenzo.it/">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <!-- Lingue: ?lang=it e ?lang=en sono le due versioni; senza parametro la home sceglie la lingua del visitatore -->
   <link rel="alternate" hreflang="it" href="https://esposito-vincenzo.it/?lang=it">
   <link rel="alternate" hreflang="en" href="https://esposito-vincenzo.it/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://esposito-vincenzo.it/">
+  <script>
+    // Indirizzo canonico: ogni versione indica sé stessa, così Google indicizza sia l'italiano sia l'inglese
+    (function () {
+      var l = new URLSearchParams(location.search).get('lang');
+      var c = document.createElement('link');
+      c.rel = 'canonical';
+      c.href = 'https://esposito-vincenzo.it/' + (l === 'it' || l === 'en' ? '?lang=' + l : '');
+      document.head.appendChild(c);
+    })();
+  </script>
   <link rel="stylesheet" href="assets/vendor/lenis/lenis.css">
   <link rel="stylesheet" href="assets/css/styles.css?v=59983353">
   <script>

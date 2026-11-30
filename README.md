@@ -76,12 +76,14 @@ vincenzo-esposit0.github.io/
 ├── docs/                       # Il sito pubblicato: GitHub Pages serve solo questa cartella
 │   ├── index.html              # Contenuti della pagina (testi in italiano)
 │   ├── 404.html                # Pagina "non trovata" e rinvio dei vecchi indirizzi
+│   ├── robots.txt              # Regole per i motori di ricerca, valide per tutto il dominio
+│   ├── sitemap.xml             # Elenco delle pagine da indicizzare, con le due lingue
 │   ├── amalfi-off-season/      # Rinvio dal vecchio indirizzo di Amalfi Off Season
 │   ├── assets/
 │   │   ├── css/styles.css      # Stili, temi e layout responsive
 │   │   ├── js/script.js        # Navigazione, traduzioni EN, tema, scene allo scroll
 │   │   ├── js/motion.js        # Animazioni GSAP e scroll fluido Lenis
-│   │   ├── img/                # Logo del sito, Flipper e ritratto in pixel art
+│   │   ├── img/                # Logo, Flipper, ritratto in pixel art e anteprima dei link
 │   │   ├── logos/              # Loghi di aziende, università e progetti
 │   │   ├── certificates/       # Certificati (PDF e immagini) collegati dal sito
 │   │   └── vendor/             # GSAP e Lenis, serviti in locale
@@ -92,8 +94,9 @@ vincenzo-esposit0.github.io/
 │   └── lavori.json
 ├── scripts/                    # Strumenti da lanciare prima di pubblicare (non pubblicati)
 │   ├── genera-schede.py        # Scrive in docs/index.html le card di Progetti e Lavori
-│   └── aggiorna-versioni.py    # Aggiorna le versioni ?v= di CSS, JS e immagini
-├── originali/                  # Immagini sorgente ad alta risoluzione (non pubblicate)
+│   ├── aggiorna-versioni.py    # Aggiorna le versioni ?v= di CSS, JS e immagini
+│   └── genera-anteprima.py     # Rigenera l'immagine di anteprima dei link (solo su Mac)
+├── originali/                  # Immagini sorgente e anteprima-social.html (non pubblicati)
 ├── .github/workflows/
 │   └── schede.yml              # A ogni push rigenera le card e le versioni, se serve
 ├── README.md
@@ -131,6 +134,11 @@ L'azione [`.github/workflows/schede.yml`](.github/workflows/schede.yml) parte a 
 Tutte le animazioni GSAP e lo scroll fluido sono in [`motion.js`](docs/assets/js/motion.js). Se GSAP non si carica, `script.js` usa un sistema di comparse più semplice, quindi il sito resta comunque utilizzabile. Le scene allo scroll del Flipper e dei Contatti sono in `script.js` e non dipendono da GSAP.
 
 Quando le animazioni sono spente (interruttore nel footer o impostazione di sistema) l'elemento `html` ha la classe `no-motion`, messa nel `<head>` prima del primo disegno della pagina. Le regole CSS per questo caso stanno tutte sotto `html.no-motion`: per una nuova animazione basta aggiungere lì la sua eccezione, non serve una media query.
+
+### Motori di ricerca e anteprime dei link
+- **Lingue**: la versione italiana è `/?lang=it`, quella inglese `/?lang=en`; l'indirizzo senza parametro sceglie la lingua del visitatore ed è indicato come `x-default`. Ogni versione dichiara sé stessa come indirizzo canonico (lo imposta uno script nel `<head>`), così Google può indicizzarle entrambe.
+- **`docs/sitemap.xml`** elenca le tre versioni della home e i progetti pubblicati sotto il dominio; **`docs/robots.txt`** consente l'accesso a tutto e indica la sitemap. Vale per l'intero dominio, quindi anche per i progetti nelle sottocartelle.
+- **Anteprima dei link**: quando il sito viene condiviso (WhatsApp, LinkedIn, Telegram, X…) compare `docs/assets/img/anteprima-social.jpg` (1200×630). La grafica è una pagina web in `originali/anteprima-social.html`: dopo averla modificata, `python3 scripts/genera-anteprima.py` la fotografa con Chrome e la salva in JPEG. I social tengono in memoria l'anteprima per giorni: dopo un cambio si può forzare l'aggiornamento con gli strumenti di debug di Facebook o LinkedIn.
 
 ### Colori
 I colori dei due temi sono variabili CSS definite in cima a [`styles.css`](docs/assets/css/styles.css) (`--accent`, `--grad`, `--glass-bg`, …). I colori dei pannelli della sezione Lavori sono nel campo `colori` di ogni voce di `data/lavori.json`.
