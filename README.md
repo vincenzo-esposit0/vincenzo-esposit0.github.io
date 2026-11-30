@@ -31,10 +31,10 @@ Una sola pagina, organizzata in sezioni:
 | **Chi sono** | Ruolo attuale, formazione, specializzazione, certificazioni Google e interessi |
 | **Esperienza** | Timeline del percorso professionale che si riempie con lo scroll |
 | **Formazione** | Lauree e diploma, con tesi e progetto d'esame |
-| **Progetti** | Emulatore Flipper Zero in evidenza, con scena animata allo scroll, e altri progetti accademici e personali |
-| **Lavori** | Siti realizzati per clienti e collaborazioni |
+| **Progetti** | dryflash (emulatore Flipper Zero) e Firmware Hub in evidenza, con scena animata allo scroll, e card degli altri progetti generate da `data/progetti.json` |
+| **Lavori** | Siti realizzati per clienti e collaborazioni, generati da `data/lavori.json` |
 | **Competenze** | Stack tecnico per area e certificazioni |
-| **Contatti** | Ritratto in pixel art con scena animata allo scroll e link a email, LinkedIn e GitHub |
+| **Contatti** | Ritratto in pixel art con scena animata allo scroll e pillole in vetro per Gmail, LinkedIn e GitHub |
 
 ## Caratteristiche
 
@@ -44,8 +44,10 @@ Una sola pagina, organizzata in sezioni:
 - **Design "liquid glass"**: card in vetro smerigliato con un riflesso che segue il puntatore.
 - **Animazioni con GSAP**: intro della home, titoli che compaiono lettera per lettera, comparse a cascata e testo "fantasma" in parallasse. Le comparse partono subito anche quando il browser ripristina la posizione di scroll.
 - **Scroll fluido con Lenis** su mouse e trackpad. Su touch resta lo scroll nativo.
-- **Accessibile**: con `prefers-reduced-motion` animazioni, scroll fluido ed effetti vengono disattivati e i contenuti sono subito visibili.
+- **Animazioni disattivabili**: un interruttore nel footer spegne animazioni, scroll fluido ed effetti, e la scelta viene ricordata. Se il visitatore non sceglie, il sito segue l'impostazione "riduci movimento" del sistema (`prefers-reduced-motion`). In entrambi i casi i contenuti sono subito visibili.
 - **Responsive**, dagli smartphone da 320 px ai monitor desktop.
+- **Card da file dati**: le card di Progetti e Lavori nascono da due file JSON e vengono scritte nell'HTML da uno script, quindi restano visibili anche ai motori di ricerca e senza JavaScript.
+- **Pagina 404 personalizzata**, che corregge da sola i vecchi indirizzi e le sottocartelle scritte con maiuscole diverse.
 - **Leggero**: immagini in WebP, librerie servite dal sito stesso (nessuna CDN esterna), circa 480 KB trasferiti al primo caricamento.
 
 ## Tecnologie
@@ -104,7 +106,7 @@ vincenzo-esposit0.github.io/
 I testi italiani si modificano direttamente in `docs/index.html`. Ogni elemento traducibile ha un attributo `data-i18n` con una chiave, e la versione inglese della stessa chiave si trova nell'oggetto `en` all'inizio di [`script.js`](docs/assets/js/script.js). Per aggiungere un testo tradotto:
 
 1. aggiungi in `docs/index.html` l'elemento con `data-i18n="nuova.chiave"` e il testo italiano;
-2. aggiungi in `script.js` la riga `'nuova.chiave': 'English text',`.
+2. aggiungi nell'oggetto `en` di `docs/assets/js/script.js` la riga `'nuova.chiave': 'English text',`.
 
 Se la chiave inglese manca, viene mostrato il testo italiano. Le card di Progetti e Lavori fanno eccezione: il testo inglese è nella card stessa, nell'attributo `data-en`, e arriva dai file in `data/` (vedi sotto).
 
@@ -128,6 +130,8 @@ L'azione [`.github/workflows/schede.yml`](.github/workflows/schede.yml) parte a 
 ### Animazioni
 Tutte le animazioni GSAP e lo scroll fluido sono in [`motion.js`](docs/assets/js/motion.js). Se GSAP non si carica, `script.js` usa un sistema di comparse più semplice, quindi il sito resta comunque utilizzabile. Le scene allo scroll del Flipper e dei Contatti sono in `script.js` e non dipendono da GSAP.
 
+Quando le animazioni sono spente (interruttore nel footer o impostazione di sistema) l'elemento `html` ha la classe `no-motion`, messa nel `<head>` prima del primo disegno della pagina. Le regole CSS per questo caso stanno tutte sotto `html.no-motion`: per una nuova animazione basta aggiungere lì la sua eccezione, non serve una media query.
+
 ### Colori
 I colori dei due temi sono variabili CSS definite in cima a [`styles.css`](docs/assets/css/styles.css) (`--accent`, `--grad`, `--glass-bg`, …). I colori dei pannelli della sezione Lavori sono nel campo `colori` di ogni voce di `data/lavori.json`.
 
@@ -143,6 +147,17 @@ python3 scripts/aggiorna-versioni.py
 Lo script controlla tutte le pagine HTML del sito, calcola l'impronta di ogni file locale collegato con `?v=` e aggiorna quelle cambiate. Con `--check` controlla soltanto, senza modificare nulla, ed esce con un errore se qualche versione non è aggiornata. Usa solo la libreria standard di Python.
 
 Per mettere sotto versione un nuovo file basta collegarlo con `?v=` (anche vuoto, per esempio `nuovo.css?v=`): al primo lancio lo script inserisce l'impronta.
+
+## Pubblicare una modifica
+
+1. Modifica i file in `docs/` (pagine, CSS, JS) oppure i file dati in `data/`.
+2. Rigenera card e versioni:
+   ```bash
+   python3 scripts/genera-schede.py
+   python3 scripts/aggiorna-versioni.py
+   ```
+3. Controlla l'anteprima con `python3 -m http.server 8123 --directory docs` su http://localhost:8123/.
+4. Fai commit e push su `main`. L'azione di GitHub ripete il punto 2 come rete di sicurezza e GitHub Pages pubblica in pochi minuti.
 
 ## Deploy
 
