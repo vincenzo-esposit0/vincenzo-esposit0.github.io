@@ -79,6 +79,8 @@ vincenzo-esposit0.github.io/
 │   ├── flipper.webp        # Flipper Zero in pixel art
 │   └── vincenzo-pixel.jpg  # Ritratto in pixel art della sezione Contatti
 ├── amalfi-off-season/      # Rinvio dal vecchio indirizzo di Amalfi Off Season
+├── scripts/
+│   └── aggiorna-versioni.py  # Aggiorna le versioni ?v= di CSS e JS prima di pubblicare
 ├── 404.html                # Pagina "non trovata" e rinvio dei vecchi indirizzi
 ├── index.html              # Contenuti della pagina (testi in italiano)
 ├── styles.css              # Stili, temi e layout responsive
@@ -105,7 +107,17 @@ Tutte le animazioni GSAP e lo scroll fluido sono in [`motion.js`](motion.js). Se
 I colori dei due temi sono variabili CSS definite in cima a [`styles.css`](styles.css) (`--accent`, `--grad`, `--glass-bg`, …). I colori dei pannelli della sezione Lavori sono impostati direttamente su ogni card, con `--brand-a` e `--brand-b` in `index.html`.
 
 ### Cache del browser
-I file CSS e JS sono collegati con un parametro di versione, ad esempio `styles.css?v=2026-11-14.20`. Dopo una modifica conviene aggiornarlo in `index.html`, così i visitatori ricevono subito la nuova versione.
+CSS, JavaScript e alcune immagini sono collegati con un parametro di versione, ad esempio `styles.css?v=643aff98`. Il valore è un'impronta del contenuto del file: cambia solo quando il file cambia, così i visitatori ricevono subito la nuova versione e tengono in cache quella vecchia quando non serve scaricarla di nuovo.
+
+Non va scritto a mano: prima di pubblicare basta lanciare
+
+```bash
+python3 scripts/aggiorna-versioni.py
+```
+
+Lo script controlla tutte le pagine HTML del sito, calcola l'impronta di ogni file locale collegato con `?v=` e aggiorna quelle cambiate. Con `--check` controlla soltanto, senza modificare nulla, ed esce con un errore se qualche versione non è aggiornata. Usa solo la libreria standard di Python.
+
+Per mettere sotto versione un nuovo file basta collegarlo con `?v=` (anche vuoto, per esempio `nuovo.css?v=`): al primo lancio lo script inserisce l'impronta.
 
 ## Deploy
 
