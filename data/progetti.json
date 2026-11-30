@@ -1,0 +1,151 @@
+{
+  "_info": "Unica fonte per i progetti del sito. Dopo una modifica: python3 scripts/genera-schede.py (lo fa anche l'azione di GitHub a ogni push). I progetti 'evidenza' hanno una scena fatta su misura in index.html: lo script non la riscrive, controlla solo che i link coincidano.",
+  "progetti": [
+    {
+      "id": "dryflash",
+      "nome": "dryflash",
+      "posizione": "evidenza",
+      "stato": "v1.0.0, in pausa",
+      "link": "https://app.dryflash.workers.dev/",
+      "codice": "https://github.com/vincenzo-esposit0/dryflash-FZ",
+      "descrizione": {
+        "it": "Emulatore open source dello STM32WB55 in Rust e WebAssembly: avvia i firmware reali del Flipper Zero direttamente nel browser e ne rileva crash, fault e blocchi prima del flash sul dispositivo.",
+        "en": "Open-source STM32WB55 emulator in Rust and WebAssembly: it boots real Flipper Zero firmware right in the browser and catches crashes, faults and hangs before you flash the device."
+      }
+    },
+    {
+      "id": "firmware-hub",
+      "nome": "Flipper Zero Firmware Hub",
+      "posizione": "evidenza",
+      "stato": "online",
+      "link": "https://esposito-vincenzo.it/flipper-zero-firmware-hub/",
+      "descrizione": {
+        "it": "Catalogo didattico che confronta firmware e repository, con guide all’installazione.",
+        "en": "Educational catalogue comparing firmware and repositories, with installation guides."
+      }
+    },
+    {
+      "id": "newlang",
+      "nome": "NewLang Compiler",
+      "posizione": "card",
+      "stato": "completato",
+      "link": "https://github.com/vincenzo-esposit0/NewLang_Compiler",
+      "pulsante": "repo",
+      "etichetta": {
+        "it": "Compilatori · Java",
+        "en": "Compilers · Java"
+      },
+      "descrizione": {
+        "it": "Compilatore per il linguaggio NewLang: analisi sintattica e semantica, scoping e traduzione in C.",
+        "en": "Compiler for the NewLang language: syntax and semantic analysis, scoping and translation to C."
+      },
+      "logo": {
+        "file": "assets/logos/newlang.svg",
+        "alt": "Logo NewLang",
+        "sfondo": "media-newlang"
+      }
+    },
+    {
+      "id": "web-machine-n7",
+      "nome": "Web Machine (N7)",
+      "posizione": "card",
+      "stato": "completato",
+      "link": "https://github.com/vincenzo-esposit0/Web_Machine_N7",
+      "pulsante": "repo",
+      "etichetta": {
+        "it": "Penetration Testing · Kali Linux"
+      },
+      "descrizione": {
+        "it": "Penetration test etico della macchina vulnerabile Web Machine (N7): dalla ricognizione e scansione delle porte al vulnerability mapping, fino a exploitation e post-exploitation, con report finale.",
+        "en": "Ethical penetration test of the vulnerable Web Machine (N7): from reconnaissance and port scanning to vulnerability mapping, exploitation and post-exploitation, with a final report."
+      },
+      "logo": {
+        "file": "assets/logos/webmachine-n7.svg",
+        "alt": "Logo Web Machine N7",
+        "sfondo": "media-n7"
+      }
+    },
+    {
+      "id": "smartcargo",
+      "nome": "SmartCargo",
+      "posizione": "card",
+      "stato": "completato",
+      "link": "https://github.com/vincenzo-esposit0/C07_SmartCargo",
+      "pulsante": "repo",
+      "etichetta": {
+        "it": "Project Management · Python",
+        "en": "Project Management · Python"
+      },
+      "descrizione": {
+        "it": "Co-Project Manager di un team di sei sviluppatori per una web app a supporto del Porto di Valencia: tracciamento dei mezzi, percorsi ottimizzati e report.",
+        "en": "Co-Project Manager of a six-developer team building a web app for the Port of Valencia: vehicle tracking, optimised routes and reports."
+      },
+      "logo": {
+        "file": "assets/logos/smartcargo.webp",
+        "alt": "Logo SmartCargo",
+        "sfondo": "media-cargo"
+      }
+    },
+    {
+      "id": "unisa-spinoffs",
+      "nome": "UNISA Spin-off",
+      "posizione": "card",
+      "stato": "online",
+      "link": "https://esposito-vincenzo.it/Unisa-SpinOffs/",
+      "pulsante": "sito",
+      "etichetta": {
+        "it": "Web · React · TypeScript"
+      },
+      "descrizione": {
+        "it": "Proof of Concept per il restyling della pagina degli spin-off dell’Università di Salerno, con ricerca per settore e stato di incubazione.",
+        "en": "Proof of Concept for the redesign of the University of Salerno spin-off page, with search by sector and incubation status."
+      },
+      "logo": {
+        "file": "assets/logos/unisa-seal.svg",
+        "alt": "Logo Università degli Studi di Salerno",
+        "sfondo": "media-spinoff",
+        "margine": true
+      }
+    },
+    {
+      "id": "avatarmarket",
+      "nome": "Avatar Market",
+      "posizione": "card",
+      "stato": "completato",
+      "link": "https://github.com/vincenzo-esposit0/AvatarMarket",
+      "pulsante": "repo",
+      "etichetta": {
+        "it": "DApp · Solidity · Web3.js"
+      },
+      "descrizione": {
+        "it": "Applicazione decentralizzata per l'acquisto di avatar NFT a tema Cosmos, con smart contract in Solidity, Truffle, Ganache e MetaMask.",
+        "en": "Decentralised application for buying Cosmos-themed NFT avatars, with Solidity smart contracts, Truffle, Ganache and MetaMask."
+      },
+      "logo": {
+        "file": "assets/logos/avatarmarket.svg",
+        "alt": "Logo Avatar Market",
+        "sfondo": "media-avatar"
+      }
+    },
+    {
+      "id": "clean-air-zone",
+      "nome": "Clean Air Zone",
+      "posizione": "card",
+      "stato": "completato",
+      "link": "https://drive.google.com/file/d/1XRBWm9OJ0BUpnDhiXuPnqbssEK-SQ_Fk/view",
+      "pulsante": "documento",
+      "etichetta": {
+        "it": "Database NoSQL"
+      },
+      "descrizione": {
+        "it": "Modellazione e interrogazione di dati su database NoSQL.",
+        "en": "Data modelling and querying on a NoSQL database."
+      },
+      "logo": {
+        "file": "assets/logos/cleanairzone.svg",
+        "alt": "Logo Clean Air Zone",
+        "sfondo": "media-caz"
+      }
+    }
+  ]
+}

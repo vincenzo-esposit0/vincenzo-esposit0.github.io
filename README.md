@@ -78,9 +78,15 @@ vincenzo-esposit0.github.io/
 │   ├── favicon.svg
 │   ├── flipper.webp        # Flipper Zero in pixel art
 │   └── vincenzo-pixel.jpg  # Ritratto in pixel art della sezione Contatti
+├── .github/workflows/
+│   └── schede.yml          # A ogni push rigenera le card e le versioni, se serve
 ├── amalfi-off-season/      # Rinvio dal vecchio indirizzo di Amalfi Off Season
+├── data/
+│   ├── progetti.json       # Progetti: unica fonte per le card e per l'elenco completo
+│   └── lavori.json         # Lavori per clienti e collaborazioni
 ├── scripts/
-│   └── aggiorna-versioni.py  # Aggiorna le versioni ?v= di CSS e JS prima di pubblicare
+│   ├── genera-schede.py    # Scrive in index.html le card di Progetti e Lavori dai file in data/
+│   └── aggiorna-versioni.py  # Aggiorna le versioni ?v= di CSS, JS e immagini
 ├── 404.html                # Pagina "non trovata" e rinvio dei vecchi indirizzi
 ├── index.html              # Contenuti della pagina (testi in italiano)
 ├── styles.css              # Stili, temi e layout responsive
@@ -98,13 +104,30 @@ I testi italiani si modificano direttamente in `index.html`. Ogni elemento tradu
 1. aggiungi in `index.html` l'elemento con `data-i18n="nuova.chiave"` e il testo italiano;
 2. aggiungi in `script.js` la riga `'nuova.chiave': 'English text',`.
 
-Se la chiave inglese manca, viene mostrato il testo italiano.
+Se la chiave inglese manca, viene mostrato il testo italiano. Le card di Progetti e Lavori fanno eccezione: il testo inglese è nella card stessa, nell'attributo `data-en`, e arriva dai file in `data/` (vedi sotto).
+
+### Progetti e lavori
+Le card di "Altri progetti" e della sezione Lavori non si scrivono a mano: ogni progetto e ogni lavoro è una voce di [`data/progetti.json`](data/progetti.json) o [`data/lavori.json`](data/lavori.json), con nome, descrizione in italiano e inglese, link, logo e stato. Lo script
+
+```bash
+python3 scripts/genera-schede.py
+```
+
+le scrive in `index.html` tra i commenti `<!-- schede:progetti inizio -->` / `<!-- schede:progetti fine -->` (e gli equivalenti per i lavori). Il sito resta HTML statico: le card sono visibili anche ai motori di ricerca, nelle anteprime dei link e senza JavaScript.
+
+- **Aggiungere o modificare un progetto**: modificare il file dati, poi lanciare lo script e `scripts/aggiorna-versioni.py`. L'ordine delle voci nel file è l'ordine delle card.
+- **Progetti in evidenza** (`"posizione": "evidenza"`, oggi dryflash e Flipper Zero Firmware Hub): hanno una scena fatta su misura in `index.html`, che lo script non riscrive. Lo script controlla però che i loro link e la descrizione italiana coincidano con il file dati, e lo segnala se non è così.
+- **Campi**: `pulsante` è `repo`, `sito` o `documento`; `etichetta.en` si può omettere se è uguale all'italiano; `logo.sfondo` è la classe CSS del riquadro (`media-…` in `styles.css`) e `logo.margine` aggiunge spazio intorno al logo. Per i lavori, `colori` sono i due toni del pannello e `logo.stile` può essere `pieno` o `zoom`. `stato` non compare sul sito: serve come promemoria.
+- **Controllo**: `python3 scripts/genera-schede.py --check` non modifica nulla ed esce con un errore se `index.html` non corrisponde ai file dati.
+
+### Aggiornamento automatico
+L'azione [`.github/workflows/schede.yml`](.github/workflows/schede.yml) parte a ogni push su `main`: lancia i due script e, se qualcosa cambia, salva il risultato con un commit di `github-actions[bot]` e chiede a GitHub Pages di ripubblicare il sito. Così il sito resta allineato ai file dati anche quando vengono modificati direttamente su GitHub. Dopo un push conviene fare `git pull` prima di lavorare in locale, perché l'azione può aver aggiunto un commit.
 
 ### Animazioni
 Tutte le animazioni GSAP e lo scroll fluido sono in [`motion.js`](motion.js). Se GSAP non si carica, `script.js` usa un sistema di comparse più semplice, quindi il sito resta comunque utilizzabile. Le scene allo scroll del Flipper e dei Contatti sono in `script.js` e non dipendono da GSAP.
 
 ### Colori
-I colori dei due temi sono variabili CSS definite in cima a [`styles.css`](styles.css) (`--accent`, `--grad`, `--glass-bg`, …). I colori dei pannelli della sezione Lavori sono impostati direttamente su ogni card, con `--brand-a` e `--brand-b` in `index.html`.
+I colori dei due temi sono variabili CSS definite in cima a [`styles.css`](styles.css) (`--accent`, `--grad`, `--glass-bg`, …). I colori dei pannelli della sezione Lavori sono nel campo `colori` di ogni voce di `data/lavori.json`.
 
 ### Cache del browser
 CSS, JavaScript e alcune immagini sono collegati con un parametro di versione, ad esempio `styles.css?v=643aff98`. Il valore è un'impronta del contenuto del file: cambia solo quando il file cambia, così i visitatori ricevono subito la nuova versione e tengono in cache quella vecchia quando non serve scaricarla di nuovo.

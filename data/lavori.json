@@ -1,0 +1,79 @@
+{
+  "_info": "Unica fonte per la sezione Lavori del sito. Dopo una modifica: python3 scripts/genera-schede.py (lo fa anche l'azione di GitHub a ogni push). 'colori' sono i due toni del pannello del marchio; 'logo.stile' può essere 'pieno' (logo a tutta card, senza riquadro bianco) o 'zoom' (logo ingrandito).",
+  "lavori": [
+    {
+      "id": "tapreview",
+      "nome": "TapReview",
+      "stato": "online",
+      "link": "https://tapreview-it.pages.dev/",
+      "descrizione": {
+        "it": "Landing page per la vendita di prodotti NFC dedicati alle recensioni Google.",
+        "en": "Landing page for selling NFC products for Google reviews."
+      },
+      "colori": [
+        "#3a3a44",
+        "#111114"
+      ],
+      "logo": {
+        "file": "assets/logos/tapreview.svg",
+        "alt": "Logo TapReview",
+        "stile": "pieno"
+      }
+    },
+    {
+      "id": "thermex",
+      "nome": "Thermex Italia",
+      "stato": "online",
+      "link": "https://www.thermexitalia.it/",
+      "descrizione": {
+        "it": "Sito web aziendale.",
+        "en": "Corporate website."
+      },
+      "colori": [
+        "#ff5a5f",
+        "#c8001a"
+      ],
+      "logo": {
+        "file": "assets/logos/thermex.webp",
+        "alt": "Logo Thermex"
+      }
+    },
+    {
+      "id": "node-of-cosmonauts",
+      "nome": "Node of Cosmonauts",
+      "stato": "online",
+      "link": "https://nodeofcosmonauts.pages.dev/",
+      "descrizione": {
+        "it": "Sito web del validator nell'ecosistema Cosmos di cui sono co-fondatore.",
+        "en": "Website for the Cosmos validator I co-founded."
+      },
+      "colori": [
+        "#3b4fd8",
+        "#120f3a"
+      ],
+      "logo": {
+        "file": "assets/logos/noc.webp",
+        "alt": "Logo Node of Cosmonauts"
+      }
+    },
+    {
+      "id": "il-mondo-di-cate",
+      "nome": "Il mondo di Cate",
+      "stato": "online",
+      "link": "https://ilmondodicate-it.pages.dev/",
+      "descrizione": {
+        "it": "Sito vetrina per una wedding & event planner.",
+        "en": "Showcase website for a wedding & event planner."
+      },
+      "colori": [
+        "#c3d8bc",
+        "#7d9f78"
+      ],
+      "logo": {
+        "file": "assets/logos/cate.webp",
+        "alt": "Logo Il mondo di Cate",
+        "stile": "zoom"
+      }
+    }
+  ]
+}

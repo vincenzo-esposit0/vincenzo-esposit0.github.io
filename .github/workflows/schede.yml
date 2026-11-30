@@ -1,0 +1,48 @@
+# Rete di sicurezza: a ogni push su main rigenera le card di Progetti e Lavori dai file
+# in data/ e aggiorna le versioni ?v= di CSS, JS e immagini. Se qualcosa cambia, salva
+# il risultato con un commit e chiede a GitHub Pages di ripubblicare il sito.
+name: Schede e versioni
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: schede
+  cancel-in-progress: false
+
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Genera le card da data/
+        run: python3 scripts/genera-schede.py
+
+      - name: Aggiorna le versioni di CSS, JS e immagini
+        run: python3 scripts/aggiorna-versioni.py
+
+      - name: Salva e ripubblica se qualcosa è cambiato
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then
+            echo "Nessuna modifica: index.html era già allineato."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Schede e versioni aggiornate in automatico"
+          git push
+          # I commit fatti con il token dell'azione non avviano da soli GitHub Pages
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"

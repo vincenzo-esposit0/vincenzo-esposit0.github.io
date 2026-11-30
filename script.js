@@ -95,7 +95,6 @@ const en = {
   'projects.more': 'All repositories on GitHub',
   'p.go.repo': 'Code on GitHub',
   'p.go.doc': 'Read the document',
-  'p.spinoff': 'Proof of Concept for the redesign of the University of Salerno spin-off page, with search by sector and incubation status.',
   'fz.eyebrow': 'Featured · Embedded Security',
   'fz.title': 'Flipper Zero in your browser.',
   'fz.text': 'Open-source STM32WB55 emulator in Rust and WebAssembly: it boots real Flipper Zero firmware right in the browser and catches crashes, faults and hangs before you flash the device.',
@@ -104,20 +103,9 @@ const en = {
   'fz.hubText': 'Educational catalogue comparing firmware and repositories, with installation guides.',
   'fz.cta': 'Try the emulator ↗',
   'fz.hint': 'Click to try it ↗',
-  'p.cargo': 'Co-Project Manager of a six-developer team building a web app for the Port of Valencia: vehicle tracking, optimised routes and reports.',
-  'p.cargoTag': 'Project Management · Python',
-  'p.newlangTag': 'Compilers · Java',
-  'p.newlang': 'Compiler for the NewLang language: syntax and semantic analysis, scoping and translation to C.',
-  'p.n7': 'Ethical penetration test of the vulnerable Web Machine (N7): from reconnaissance and port scanning to vulnerability mapping, exploitation and post-exploitation, with a final report.',
-  'p.avatar': 'Decentralised application for buying Cosmos-themed NFT avatars, with Solidity smart contracts, Truffle, Ganache and MetaMask.',
-  'p.caz': 'Data modelling and querying on a NoSQL database.',
   'work.title': 'Collaborations.',
-  'w.tap': 'Landing page for selling NFC products for Google reviews.',
   'w.repo': 'View project',
   'w.site': 'Visit website',
-  'w.thermex': 'Corporate website.',
-  'w.noc': 'Website for the Cosmos validator I co-founded.',
-  'w.cate': 'Showcase website for a wedding & event planner.',
   'skills.certTitle': 'Certifications.',
   'skills.stackTitle': 'Skills & stack.',
   'cert.otherTitle': 'Other certifications',
@@ -174,7 +162,8 @@ const en = {
   'footer.motion': 'Animations',
 };
 
-const i18nNodes = document.querySelectorAll('[data-i18n]');
+// Testi tradotti: chiave nel dizionario `en` (data-i18n) oppure testo inglese nell'elemento stesso (data-en, card generate)
+const i18nNodes = document.querySelectorAll('[data-i18n], [data-en]');
 i18nNodes.forEach(el => { el.dataset.it = el.innerHTML; });
 const metaDesc = document.querySelector('meta[name="description"]');
 const metaIt = metaDesc.content;
@@ -186,7 +175,7 @@ const metaEn = 'Vincenzo Esposito — Software Engineer and Cybersecurity Specia
 const setLang = lang => {
   document.documentElement.lang = lang;
   i18nNodes.forEach(el => {
-    el.innerHTML = lang === 'en' ? (en[el.dataset.i18n] ?? el.dataset.it) : el.dataset.it;
+    el.innerHTML = lang === 'en' ? (en[el.dataset.i18n] ?? el.dataset.en ?? el.dataset.it) : el.dataset.it;
   });
   metaDesc.content = lang === 'en' ? metaEn : metaIt;
   fzDevice.setAttribute('aria-label', lang === 'en' ? 'Try dryflash, the Flipper Zero emulator' : 'Prova dryflash, l’emulatore di Flipper Zero');
